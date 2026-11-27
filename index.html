@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apna Naam Daalein</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      background: #111;
+      color: #fff;
+      font-family: sans-serif;
+      padding: 24px;
+      max-width: 420px;
+      margin: auto;
+    }
+    .data-card {
+      background: #1b1f29;
+      border: 1px solid #333c4f;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+    .data-label {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+    #savedDataBox {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2ecc71;
+      word-break: break-word;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #222;
+      color: #fff;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 14px;
+      border-radius: 8px;
+      border: none;
+      background: #2ecc71;
+      color: #000;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #msg {
+      margin-top: 16px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="data-card">
+    <div class="data-label">Database se aaya hua data (Kdboss):</div>
+    <div id="savedDataBox">Load ho raha hai...</div>
+  </div>
+
+  <h2>Apna Naam Daalein</h2>
+  <input id="nameInput" type="text" placeholder="Yahan likhein..." />
+  <button id="saveBtn" onclick="saveName()">Save Karein</button>
+  <div id="msg"></div>
+
+  <script>
+    const SUPABASE_URL = "https://oaxwadimncriocvemmcu.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Ek3y95idk_iss1fzMRF2CQ_-5lkrAaU";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function loadSavedData() {
+      const box = document.getElementById("savedDataBox");
+      const { data, error } = await db
+        .from("Game")
+        .select("id, Kdboss")
+        .order("id", { ascending: false })
+        .limit(1);
+
+      if (error) {
+        box.textContent = "Error: " + error.message;
+        return;
+      }
+
+      if (data && data.length > 0) {
+        box.textContent = data[0].Kdboss || "(Khali)";
+      } else {
+        box.textContent = "Koi data nahi mila";
+      }
+    }
+
+    async function saveName() {
+      const val = document.getElementById("nameInput").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (!val) {
+        msg.textContent = "Pehle koi naam likhein.";
+        return;
+      }
+
+      msg.textContent = "Save ho raha hai...";
+      const { error } = await db.from("Game").insert([{ Kdboss: val }]);
+
+      if (error) {
+        msg.textContent = "Error: " + error.message;
+      } else {
+        msg.textContent = "Data successfully save ho gaya!";
+        document.getElementById("nameInput").value = "";
+        await loadSavedData();
+      }
+    }
+
+    loadSavedData();
+  </script>
+</body>
+</html>
