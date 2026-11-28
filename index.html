@@ -1,318 +1,1065 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KDBOSS.NET — Satta Matka Fast Result</title>
-  <style>
-    :root {
-      --bg: #0f131a;
-      --card: #171d28;
-      --card-2: #1e2635;
-      --gold: #e5c158;
-      --gold-soft: rgba(229, 193, 88, 0.16);
-      --text: #f3f5f8;
-      --muted: #9aa4b2;
-      --border: rgba(255, 255, 255, 0.08);
-      --live: #22c55e;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDBOSS.NET | Satta Matka Fast Result &amp; Live Charts</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      padding-bottom: 36px;
-    }
+    <!-- Google Fonts: Cinzel, Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Cinzel"', 'serif'],
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
 
-    .top-banner {
-      background: linear-gradient(135deg, #1b2230, #12161f);
-      border: 1px solid rgba(229, 193, 88, 0.35);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+    <style>
+        /* Neo-Dark Slate & Champagne Gold Core Theme */
+        html, body {
+            background: radial-gradient(circle at top center, #111927 0%, #070B12 55%, #04070C 100%);
+            color: #F8FAFC;
+            min-height: 100vh;
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .brand-tag {
-      display: inline-block;
-      color: var(--gold);
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      font-size: 13px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
+        /* Neo-Dark Slate Card Surface */
+        .neo-card {
+            background: linear-gradient(155deg, rgba(19, 28, 44, 0.96) 0%, rgba(11, 17, 29, 0.98) 100%);
+            border: 1px solid rgba(226, 184, 102, 0.28);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+        }
 
-    .welcome-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-    }
+        .neo-card-highlight {
+            background: linear-gradient(155deg, rgba(35, 31, 21, 0.96) 0%, rgba(18, 22, 34, 0.98) 100%);
+            border: 1.5px solid rgba(226, 184, 102, 0.72);
+            box-shadow: 0 10px 28px rgba(226, 184, 102, 0.14);
+        }
 
-    .welcome-sub {
-      color: var(--gold);
-      font-size: 14px;
-      margin-top: 4px;
-      font-weight: 600;
-    }
+        /* Champagne Gold Text Gradient */
+        .champagne-text {
+            background: linear-gradient(135deg, #FDE68A 0%, #E2B866 50%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+        /* Champagne Gold Primary Button */
+        .champagne-btn {
+            background: linear-gradient(135deg, #FDE68A 0%, #E2B866 55%, #CA8A04 100%);
+            color: #070B12;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(226, 184, 102, 0.32);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .champagne-btn:active {
+            transform: scale(0.96);
+        }
 
-    .box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-    }
+        /* Emerald Mint Action Button */
+        .emerald-btn {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+            transition: transform 0.15s ease;
+        }
+        .emerald-btn:active {
+            transform: scale(0.96);
+        }
 
-    .box-label {
-      font-size: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      margin-bottom: 6px;
-    }
+        /* Slate Pill Button */
+        .slate-pill-btn {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(226, 184, 102, 0.35);
+            color: #FDE68A;
+            transition: all 0.15s ease;
+        }
+        .slate-pill-btn:hover {
+            background: rgba(226, 184, 102, 0.18);
+            border-color: #E2B866;
+        }
+        .slate-pill-btn:active {
+            transform: scale(0.96);
+        }
 
-    .box-value {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-    }
+        @keyframes spinOnce {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-once {
+            animation: spinOnce 0.55s ease-in-out;
+        }
 
-    .box-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+        /* Hide scrollbars on horizontal strips */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 18px 0 10px;
-      padding-left: 10px;
-      border-left: 3px solid var(--gold);
-    }
-
-    .market-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .market-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .market-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .market-time {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .market-result {
-      background: var(--gold-soft);
-      border: 1px solid rgba(229, 193, 88, 0.35);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 15px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .chart-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .chart-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .status-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 18px;
-    }
-
-    .live-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--live);
-      margin-right: 5px;
-    }
-  </style>
+        /* Prevent iOS zoom on input focus */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+    </style>
 </head>
-<body>
-  <div class="container">
-    <header class="top-banner">
-      <div class="brand-tag">KDBOSS.NET</div>
-      <div class="welcome-title">Welcome to Kdboss international !!</div>
-      <div class="welcome-sub">Satta Matka Fast Result</div>
+<body class="font-sans antialiased pb-16 selection:bg-[#E2B866] selection:text-[#070B12]">
+
+    <!-- 1. TOP STICKY HEADER (Public View Only) -->
+    <header class="sticky top-0 z-40 bg-[#070B12]/95 backdrop-blur-md border-b border-[#E2B866]/25">
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FDE68A] via-[#E2B866] to-[#B45309] flex items-center justify-center text-[#070B12] font-display font-extrabold text-lg shadow shrink-0">
+                    K
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-wider champagne-text leading-none">
+                            KDBOSS.NET
+                        </span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-bold uppercase">
+                            LIVE
+                        </span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 block mt-0.5 truncate">
+                        International Fast Result &amp; Chart Portal
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right Controls: Live Clock -->
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="live-clock-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-semibold text-emerald-400">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="header-time">LIVE</span>
+                </span>
+            </div>
+        </div>
     </header>
 
-    <section class="summary-grid">
-      <div class="box">
-        <div class="box-label">Today Lucky Number</div>
-        <div class="box-value" id="luckyNumber">3 - 8 - 1 - 6</div>
-        <div class="box-sub">Daily Fast Update</div>
-      </div>
-      <div class="box">
-        <div class="box-label">Kalyan Jackpot Live</div>
-        <div class="box-value" id="jackpotResult">148 - 39 - 469</div>
-        <div class="box-sub" id="jackpotTime">Live Board</div>
-      </div>
-      <div class="box">
-        <div class="box-label">Final Ank</div>
-        <div class="box-value" id="finalAnk">4</div>
-        <div class="box-sub">Updated Chart</div>
-      </div>
-    </section>
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-4 space-y-5">
 
-    <h2 class="section-title">Live Matka Result Board</h2>
-    <section class="market-list" id="marketList"></section>
-
-    <h2 class="section-title">Jodi &amp; Panel Charts</h2>
-    <section class="chart-grid" id="chartList"></section>
-
-    <p class="status-note">
-      <span class="live-dot"></span>
-      <span id="lastUpdatedText">KDBOSS.NET — Fast Result Board</span>
-    </p>
-  </div>
-
-  <script>
-    const STORAGE_KEY = "kdboss_net_state_v1";
-
-    const DEFAULT_DATA = {
-      luckyNumber: "3 - 8 - 1 - 6",
-      jackpotResult: "148 - 39 - 469",
-      jackpotTime: "Live Board",
-      finalAnk: "4",
-      updatedAt: "Live",
-      markets: [
-        { name: "KALYAN", time: "04:15 PM - 06:15 PM", result: "236 - 19 - 379" },
-        { name: "MAIN BAZAR", time: "09:30 PM - 11:45 PM", result: "157 - 34 - 257" },
-        { name: "MILAN DAY", time: "03:00 PM - 05:00 PM", result: "458 - 72 - 156" },
-        { name: "MILAN NIGHT", time: "09:00 PM - 11:00 PM", result: "128 - 18 - 369" },
-        { name: "RAJDHANI NIGHT", time: "09:35 PM - 11:55 PM", result: "348 - 56 - 268" },
-        { name: "SRIDEVI", time: "11:35 AM - 12:35 PM", result: "124 - 78 - 279" }
-      ],
-      charts: [
-        "Kalyan Jodi Chart",
-        "Kalyan Panel Chart",
-        "Main Bazar Jodi Chart",
-        "Main Bazar Panel Chart",
-        "Milan Day Jodi Chart",
-        "Milan Night Panel Chart"
-      ]
-    };
-
-    function loadSiteData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return DEFAULT_DATA;
-        const parsed = JSON.parse(raw);
-        return {
-          ...DEFAULT_DATA,
-          ...parsed,
-          markets: Array.isArray(parsed.markets) && parsed.markets.length ? parsed.markets : DEFAULT_DATA.markets,
-          charts: Array.isArray(parsed.charts) && parsed.charts.length ? parsed.charts : DEFAULT_DATA.charts
-        };
-      } catch (e) {
-        return DEFAULT_DATA;
-      }
-    }
-
-    function renderSite() {
-      const data = loadSiteData();
-
-      document.getElementById("luckyNumber").textContent = data.luckyNumber;
-      document.getElementById("jackpotResult").textContent = data.jackpotResult;
-      document.getElementById("jackpotTime").textContent = data.jackpotTime;
-      document.getElementById("finalAnk").textContent = data.finalAnk;
-      document.getElementById("lastUpdatedText").textContent =
-        "KDBOSS.NET — Last Updated: " + (data.updatedAt || "Live");
-
-      const marketContainer = document.getElementById("marketList");
-      marketContainer.innerHTML = data.markets
-        .map(
-          (m) => `
-          <div class="market-card">
-            <div>
-              <div class="market-name">${escapeHtml(m.name)}</div>
-              <div class="market-time">${escapeHtml(m.time)}</div>
+        <!-- TOP WELCOME BANNER -->
+        <section class="neo-card-highlight rounded-2xl p-3.5 sm:p-4 text-center relative overflow-hidden">
+            <div class="flex items-center justify-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-[#E2B866]/15 border border-[#E2B866]/50 text-lg flex items-center justify-center shrink-0">
+                    👑
+                </span>
+                <h1 class="font-heading font-extrabold text-sm sm:text-lg champagne-text tracking-wide leading-snug">
+                    !! Welcome to Kdboss international !! Satta Matka Fast Result
+                </h1>
             </div>
-            <div class="market-result">${escapeHtml(m.result)}</div>
-          </div>
-        `
-        )
-        .join("");
+        </section>
 
-      const chartContainer = document.getElementById("chartList");
-      chartContainer.innerHTML = data.charts
-        .map((c) => `<div class="chart-item">${escapeHtml(c)}</div>`)
-        .join("");
-    }
+        <!-- 2. SEO & INTRO CARD -->
+        <section class="neo-card rounded-2xl p-4 text-center space-y-2">
+            <h2 class="font-heading font-extrabold text-sm sm:text-base text-[#FDE68A] tracking-wide">
+                Satta Matka Kdboss.net Kalyan Matka Result
+            </h2>
+            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                KDBOSS is your No. 1 destination for the fastest Satta Matka updates, live Matka Result and Kalyan Matka information. Explore Kalyan Main, Milan, Rajdhani and other popular Matka markets with the latest results, fast Jodi updates, Matka charts, historical records and daily market information.
+                <span id="market-count-badge" class="inline-block ml-1 px-2 py-0.5 rounded-full bg-[#E2B866]/20 border border-[#E2B866]/50 text-[#FDE68A] font-bold text-[11px]">92</span>
+            </p>
+        </section>
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+        <!-- 3. TODAY LUCKY NUMBER SPLIT CARD -->
+        <section class="neo-card rounded-2xl overflow-hidden border border-[#E2B866]/45">
+            <div class="bg-gradient-to-r from-[#1E293B] via-[#2A2418] to-[#1E293B] py-2 px-4 border-b border-[#E2B866]/30 flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">★ Daily Verified</span>
+                <h2 class="font-heading font-extrabold text-sm sm:text-base champagne-text uppercase tracking-wider">
+                    Today Lucky Number
+                </h2>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-[#E2B866]">Kdboss.net</span>
+            </div>
 
-    renderSite();
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) renderSite();
-    });
-  </script>
+            <div class="grid grid-cols-12 divide-x divide-slate-800">
+                <!-- Left: Golden Ank -->
+                <div class="col-span-5 p-3.5 sm:p-4 flex flex-col items-center justify-center text-center bg-[#0B111E]">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#E2B866]/15 border border-[#E2B866]/35 text-[11px] font-bold text-[#FDE68A]">
+                        Golden Ank
+                    </span>
+                    <strong id="display-golden-ank" class="font-heading font-extrabold text-xl sm:text-3xl text-white tracking-wider mt-2">
+                        4-9-1-6
+                    </strong>
+                </div>
+
+                <!-- Right: Final Ank -->
+                <div class="col-span-7 p-3.5 sm:p-4 flex flex-col items-center justify-center text-center bg-[#0E1525]">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-bold text-emerald-300">
+                        Final Ank
+                    </span>
+                    <div id="display-final-ank" class="mt-2 space-y-1 font-heading font-bold text-xs sm:text-sm text-slate-100">
+                        <div>KALYAN NIGHT - <span class="text-[#FDE68A] font-extrabold">6</span></div>
+                        <div>BOMBAY DAY - <span class="text-[#FDE68A] font-extrabold">4</span></div>
+                        <div>MAIN BAZAR - <span class="text-[#FDE68A] font-extrabold">4</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KALYAN JACKPOT LIVE (9:00 AM - 1:00 AM EVERY 5 MINUTES) -->
+        <section class="neo-card-highlight rounded-2xl overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-[#E2B866]/30 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="font-heading font-extrabold text-sm sm:text-base text-white tracking-wide">
+                            KALYAN JACKPOT LIVE
+                        </h2>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold text-[10px] uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            LIVE
+                        </span>
+                    </div>
+                    <span class="block text-[10px] font-semibold text-[#E2B866] mt-0.5">
+                        9:00 AM - 1:00 AM • EVERY 5 MINUTES
+                    </span>
+                </div>
+
+                <span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-bold text-slate-300">
+                    KDBOSS AUTO-DRAW
+                </span>
+            </div>
+
+            <div class="p-3.5 space-y-3">
+                <div class="grid grid-cols-12 gap-2 items-stretch">
+                    <!-- Latest Result Box -->
+                    <div class="col-span-6 rounded-xl bg-[#070B12] border border-[#E2B866]/45 p-2.5 flex flex-col items-center justify-center text-center">
+                        <span class="text-[9px] font-extrabold uppercase tracking-widest text-slate-400">
+                            LATEST DRAW RESULT
+                        </span>
+                        <div class="flex items-baseline justify-center gap-2 mt-1">
+                            <span id="jackpot-latest-num" class="font-heading font-extrabold text-2xl sm:text-3xl champagne-text">
+                                2 ♠
+                            </span>
+                            <span id="jackpot-latest-time" class="font-bold text-xs sm:text-sm text-emerald-400">
+                                12:05 AM
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- HISTORY Button -->
+                    <button onclick="openJackpotHistoryModal()" class="col-span-3 slate-pill-btn rounded-xl p-2 flex flex-col items-center justify-center text-center">
+                        <span class="text-base mb-0.5">📊</span>
+                        <span class="font-heading font-extrabold text-[11px] text-[#FDE68A] leading-tight">HISTORY</span>
+                        <span class="text-[8px] text-slate-400 mt-0.5">FULL DAY</span>
+                    </button>
+
+                    <!-- JOIN US Button -->
+                    <button onclick="openModal('modal-vip')" class="col-span-3 emerald-btn rounded-xl p-2 flex flex-col items-center justify-center text-center">
+                        <span class="text-base mb-0.5">⚡</span>
+                        <span class="font-heading font-extrabold text-[11px] text-white leading-tight">JOIN US</span>
+                        <span class="text-[8px] text-emerald-100 mt-0.5">VIP CLUB</span>
+                    </button>
+                </div>
+
+                <!-- Horizontal RECENT RESULTS Strip -->
+                <div class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <div class="px-3 py-1.5 rounded-xl bg-[#E2B866]/15 border border-[#E2B866]/40 text-[#FDE68A] font-heading font-extrabold text-[10px] uppercase tracking-wider flex items-center justify-center text-center leading-tight shrink-0">
+                        RECENT<br>RESULTS
+                    </div>
+                    <div id="jackpot-recent-strip" class="flex items-center gap-2 shrink-0"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ANTI-SCAM WARNING BOX -->
+        <section class="rounded-2xl p-4 bg-gradient-to-r from-amber-950/60 via-slate-900 to-amber-950/60 border border-amber-500/45 text-center space-y-2 shadow-lg">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-extrabold text-xs sm:text-sm">
+                <span>⚠️</span>
+                <span>चेतावनी</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-100 font-semibold leading-relaxed">
+                सावधान रहें <span class="text-[#FDE68A] font-extrabold">83XX17XX17</span> नंबर से <span class="text-[#FDE68A] font-extrabold">KDBOSS</span> के नाम पर पैसे मांगे जा रहे हैं।
+            </p>
+            <p class="text-xs sm:text-sm text-amber-200/90 font-semibold leading-relaxed">
+                KDBOSS किसी को कॉल या मैसेज नहीं करते। <span class="text-rose-400 font-extrabold">सतर्क रहें, ये एक स्कैम है।</span>
+            </p>
+        </section>
+
+        <!-- 6. APP DOWNLOAD CTA BANNER -->
+        <section class="neo-card-highlight rounded-2xl p-4 text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
+                <span>🔥 Trusted Matka Play App 🔥</span>
+            </div>
+            <p class="font-heading font-bold text-xs sm:text-sm text-white leading-relaxed">
+                सभी मटका बाजार खेलो ऑनलाइन | Fast Payin - Instant Withdraw 💸
+            </p>
+            <div>
+                <button onclick="openModal('modal-download')" class="champagne-btn w-full sm:w-auto sm:min-w-[260px] py-2.5 px-6 rounded-full font-heading text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                    <span>📲</span>
+                    <span>Download Matka App</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. LIVE RESULT BOARD (FEATURED LIVE CARDS) -->
+        <section class="space-y-3">
+            <div class="neo-card rounded-2xl p-3 text-center border-b-2 border-[#E2B866]">
+                <h2 class="font-heading font-extrabold text-base sm:text-xl champagne-text tracking-wide">
+                    ☜ LIVE RESULT ☞
+                </h2>
+                <p class="text-xs sm:text-sm font-bold text-emerald-400 mt-0.5">
+                    Sabse Tezz Live Result Yahi Milega
+                </p>
+            </div>
+
+            <div id="live-result-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- 8. WORLD ME SABSE FAST SATTA MATKA RESULT (ALL MARKETS + SEARCH & FILTER) -->
+        <section class="space-y-3">
+            <div class="rounded-2xl bg-gradient-to-r from-[#1E293B] via-[#2C2416] to-[#1E293B] border border-[#E2B866]/50 p-3 text-center shadow-lg">
+                <h2 class="font-heading font-extrabold text-sm sm:text-lg champagne-text uppercase tracking-wider">
+                    WORLD ME SABSE FAST SATTA MATKA RESULT
+                </h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                    All Morning, Day &amp; Night Markets • Tap Jodi or Panel for Chart
+                </p>
+            </div>
+
+            <!-- Search & Session Filter Bar -->
+            <div class="neo-card rounded-2xl p-3 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+                <div class="relative flex-1">
+                    <input id="market-search-input" type="text" oninput="renderAllMarketsGrid()" placeholder="Search market (e.g. Kalyan, Milan, Rajdhani, Main Bazar)..." class="w-full rounded-xl bg-[#070B12] border border-slate-700 focus:border-[#E2B866] outline-none px-3.5 py-2 text-sm text-white placeholder-slate-500">
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button id="filter-ALL" onclick="setSessionFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold champagne-btn shrink-0">ALL</button>
+                    <button id="filter-MORNING" onclick="setSessionFilter('MORNING')" class="px-3 py-1.5 rounded-xl text-xs font-bold slate-pill-btn shrink-0">MORNING</button>
+                    <button id="filter-DAY" onclick="setSessionFilter('DAY')" class="px-3 py-1.5 rounded-xl text-xs font-bold slate-pill-btn shrink-0">DAY</button>
+                    <button id="filter-NIGHT" onclick="setSessionFilter('NIGHT')" class="px-3 py-1.5 rounded-xl text-xs font-bold slate-pill-btn shrink-0">NIGHT</button>
+                </div>
+            </div>
+
+            <div id="all-markets-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- 9. FREE GAME ZONE OPEN-CLOSE (GUESSING CARDS) -->
+        <section class="space-y-3">
+            <div class="neo-card rounded-2xl p-3 text-center border border-[#E2B866]/40">
+                <h2 class="font-heading font-extrabold text-sm sm:text-lg champagne-text uppercase">
+                    FREE GAME ZONE OPEN-CLOSE
+                </h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                    Daily Guessing Ank, Patti &amp; Jodi Reference
+                </p>
+            </div>
+
+            <div id="guessing-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- 10. MAIN STARLINE & MUMBAI RAJSHREE STAR LINE -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Main Starline -->
+            <div class="neo-card rounded-2xl overflow-hidden">
+                <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-[#E2B866]/30 text-center">
+                    <h2 class="font-heading font-extrabold text-sm champagne-text uppercase">MAIN STARLINE</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center text-xs">
+                        <thead class="bg-slate-950 text-[#FDE68A] border-b border-slate-800">
+                            <tr>
+                                <th class="py-2 px-2">Time</th>
+                                <th class="py-2 px-2">Result</th>
+                                <th class="py-2 px-2">Time</th>
+                                <th class="py-2 px-2">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="main-starline-body" class="divide-y divide-slate-800/80 text-slate-200 font-semibold"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mumbai Rajshree Star Line -->
+            <div class="neo-card rounded-2xl overflow-hidden">
+                <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-emerald-400/30 text-center">
+                    <h2 class="font-heading font-extrabold text-sm text-emerald-300 uppercase">MUMBAI RAJSHREE STAR LINE</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center text-xs">
+                        <thead class="bg-slate-950 text-emerald-300 border-b border-slate-800">
+                            <tr>
+                                <th class="py-2 px-2">Time</th>
+                                <th class="py-2 px-2">Result</th>
+                                <th class="py-2 px-2">Time</th>
+                                <th class="py-2 px-2">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rajshree-starline-body" class="divide-y divide-slate-800/80 text-slate-200 font-semibold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. MAIN BOMBAY 36 BAZAR WHEEL & TABLE -->
+        <section class="neo-card-highlight rounded-2xl overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-[#E2B866]/35 flex items-center justify-between">
+                <h2 class="font-heading font-extrabold text-sm sm:text-base champagne-text uppercase">
+                    MAIN BOMBAY 36 BAZAR
+                </h2>
+                <button onclick="showToast('Main Bombay 36 Bazar Chart: Latest draw 780-5 updated live.')" class="px-3 py-1 rounded-lg bg-[#E2B866]/15 border border-[#E2B866]/45 text-[11px] font-bold text-[#FDE68A]">
+                    Chart
+                </button>
+            </div>
+
+            <div class="p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <!-- 0-9 Color Wheel SVG -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center">
+                    <svg viewBox="0 0 220 220" class="w-44 h-44 drop-shadow-xl" aria-label="Main Bombay 36 Bazar 0-9 Wheel">
+                        <g transform="translate(110,110)">
+                            <path d="M 0 0 L 0 -100 A 100 100 0 0 1 58.78 -80.9 Z" fill="#EF4444" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L 58.78 -80.9 A 100 100 0 0 1 95.11 -30.9 Z" fill="#EAB308" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L 95.11 -30.9 A 100 100 0 0 1 95.11 30.9 Z" fill="#EC4899" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L 95.11 30.9 A 100 100 0 0 1 58.78 80.9 Z" fill="#2563EB" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L 58.78 80.9 A 100 100 0 0 1 0 100 Z" fill="#22D3EE" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L 0 100 A 100 100 0 0 1 -58.78 80.9 Z" fill="#EF4444" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L -58.78 80.9 A 100 100 0 0 1 -95.11 30.9 Z" fill="#EAB308" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L -95.11 30.9 A 100 100 0 0 1 -95.11 -30.9 Z" fill="#EC4899" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L -95.11 -30.9 A 100 100 0 0 1 -58.78 -80.9 Z" fill="#2563EB" stroke="#070B12" stroke-width="2" />
+                            <path d="M 0 0 L -58.78 -80.9 A 100 100 0 0 1 0 -100 Z" fill="#22D3EE" stroke="#070B12" stroke-width="2" />
+
+                            <text x="19" y="-68" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">3</text>
+                            <text x="58" y="-42" fill="#070B12" font-size="14" font-weight="800" text-anchor="middle">4</text>
+                            <text x="72" y="5" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">5</text>
+                            <text x="58" y="48" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">6</text>
+                            <text x="19" y="74" fill="#070B12" font-size="14" font-weight="800" text-anchor="middle">7</text>
+                            <text x="-19" y="74" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">8</text>
+                            <text x="-58" y="48" fill="#070B12" font-size="14" font-weight="800" text-anchor="middle">9</text>
+                            <text x="-72" y="5" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">0</text>
+                            <text x="-58" y="-42" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">1</text>
+                            <text x="-19" y="-68" fill="#070B12" font-size="14" font-weight="800" text-anchor="middle">2</text>
+
+                            <circle r="44" fill="#0B111E" stroke="#E2B866" stroke-width="2.5" />
+                            <text x="0" y="-4" fill="#94A3B8" font-size="7.5" font-weight="700" text-anchor="middle">36 BAZAR</text>
+                            <text id="bombay-wheel-center" x="0" y="11" fill="#FDE68A" font-size="14" font-weight="800" text-anchor="middle">780-5</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- 15-Min Schedule Table -->
+                <div class="md:col-span-7 overflow-x-auto rounded-xl border border-slate-800">
+                    <table class="w-full text-center text-xs">
+                        <thead class="bg-slate-900 text-[#FDE68A] border-b border-slate-800">
+                            <tr>
+                                <th class="py-2 px-2">Time</th>
+                                <th class="py-2 px-2">Result</th>
+                                <th class="py-2 px-2">Time</th>
+                                <th class="py-2 px-2">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bombay-36-body" class="divide-y divide-slate-800/80 text-slate-200 font-semibold"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. WEEKLY JODI & PATTI CHARTS + CHART DIRECTORY -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Weekly Jodi Chart -->
+            <div class="neo-card rounded-2xl p-4 text-center space-y-2.5">
+                <h3 class="font-heading font-extrabold text-sm text-[#FDE68A]">
+                    KDBoss Net Weekly Jodi Chart
+                </h3>
+                <p class="text-[11px] text-slate-400">
+                    For Kalyan, Milan, Kalyan Night, Rajdhani, Main Bazar
+                </p>
+                <div class="rounded-xl bg-[#070B12] border border-slate-800 p-3 font-mono text-xs sm:text-sm text-emerald-300 space-y-1">
+                    <div>10 15 60 65</div>
+                    <div>34 39 84 89</div>
+                    <div>22 27 72 77</div>
+                    <div>02 07 52 57</div>
+                    <div>33 38 83 88</div>
+                    <div>41 46 91 96</div>
+                </div>
+            </div>
+
+            <!-- Weekly Patti / Penal Chart -->
+            <div class="neo-card rounded-2xl p-4 text-center space-y-2.5">
+                <h3 class="font-heading font-extrabold text-sm text-emerald-300">
+                    KDBoss Net Weekly Patti / Penal Chart
+                </h3>
+                <p class="text-[11px] text-slate-400">
+                    Open to Close Panel Reference Digits (0 - 9)
+                </p>
+                <div class="rounded-xl bg-[#070B12] border border-slate-800 p-3 font-mono text-xs text-slate-200 space-y-1">
+                    <div><span class="text-[#FDE68A] font-bold">1 =&gt;</span> 236-380-560-128</div>
+                    <div><span class="text-[#FDE68A] font-bold">2 =&gt;</span> 129-589-246-679</div>
+                    <div><span class="text-[#FDE68A] font-bold">3 =&gt;</span> 256-148-670-157</div>
+                    <div><span class="text-[#FDE68A] font-bold">4 =&gt;</span> 158-257-347-167</div>
+                    <div><span class="text-[#FDE68A] font-bold">5 =&gt;</span> 249-159-113-456</div>
+                    <div><span class="text-[#FDE68A] font-bold">6 =&gt;</span> 268-169-556-349</div>
+                    <div><span class="text-[#FDE68A] font-bold">7 =&gt;</span> 368-890-124-467</div>
+                    <div><span class="text-[#FDE68A] font-bold">8 =&gt;</span> 288-189-378-134</div>
+                    <div><span class="text-[#FDE68A] font-bold">9 =&gt;</span> 360-126-478-117</div>
+                    <div><span class="text-[#FDE68A] font-bold">0 =&gt;</span> 550-136-280-569</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jodi & Panel Chart Quick Links -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="neo-card rounded-2xl p-4 space-y-2.5">
+                <h3 class="font-heading font-extrabold text-sm text-[#FDE68A] text-center uppercase">
+                    Satta Matka Jodi Chart
+                </h3>
+                <div id="jodi-charts-list" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+            </div>
+
+            <div class="neo-card rounded-2xl p-4 space-y-2.5">
+                <h3 class="font-heading font-extrabold text-sm text-emerald-300 text-center uppercase">
+                    Matka Panel Chart
+                </h3>
+                <div id="panel-charts-list" class="grid grid-cols-2 gap-1.5 text-xs"></div>
+            </div>
+        </section>
+
+        <!-- 13. INFORMATIONAL & DISCLAIMER FOOTER CARD -->
+        <section class="neo-card rounded-2xl p-4 space-y-3 text-xs text-slate-300 leading-relaxed">
+            <h3 class="font-heading font-extrabold text-sm text-[#FDE68A]">
+                Introduction to KDBoss Service
+            </h3>
+            <p>
+                Welcome to KDBoss, where entertainment takes center stage and a world of diverse activities awaits you. KDBOSS.NET provides fast informational result listings, historical chart records, and market schedules for popular Matka bazaars including Kalyan, Milan, Rajdhani, Sridevi, Time Bazar, and Main Bazar.
+            </p>
+            <h4 class="font-heading font-extrabold text-xs text-emerald-300 pt-1">
+                History of Satta Matka &amp; Types of Satta Matka
+            </h4>
+            <p>
+                Satta Matka originated in Mumbai around the 1960s and evolved from cotton exchange rate draws into number-based markets such as Kalyan Matka, Mumbai Matka, Rajdhani Matka, Night Milan Matka, Main Mumbai Matka, Gali Deshawar Matka, and Milan Day Matka.
+            </p>
+            <h4 class="font-heading font-extrabold text-xs text-[#FDE68A] pt-1">
+                The Basics of Matka
+            </h4>
+            <p>
+                Players follow single ank (0-9), jodi, and three-digit panel combinations across scheduled morning, day, and night draws.
+            </p>
+            <p class="text-[11px] text-slate-400 border-t border-slate-800 pt-2.5">
+                Disclaimer: This interactive portal is presented for informational and chart-reference display purposes only. Always follow applicable local laws and regulations.
+            </p>
+        </section>
+    </main>
+
+    <!-- MODALS -->
+
+    <!-- Chart / Jodi / Panel Modal -->
+    <div id="modal-chart" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="neo-card-highlight rounded-2xl max-w-md w-full p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <div>
+                    <span id="chart-modal-type" class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Chart Record</span>
+                    <h3 id="chart-modal-title" class="font-heading font-extrabold text-base text-[#FDE68A]">MARKET CHART</h3>
+                </div>
+                <button onclick="closeModal('modal-chart')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+            </div>
+            <div id="chart-modal-grid" class="grid grid-cols-5 gap-2 text-center font-mono text-xs"></div>
+            <button onclick="closeModal('modal-chart')" class="champagne-btn w-full py-2.5 rounded-xl text-xs">Close</button>
+        </div>
+    </div>
+
+    <!-- Jackpot History Modal -->
+    <div id="modal-jackpot" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="neo-card-highlight rounded-2xl max-w-md w-full p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <h3 class="font-heading font-extrabold text-base champagne-text">Kalyan Jackpot History</h3>
+                <button onclick="closeModal('modal-jackpot')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+            </div>
+            <div id="jackpot-history-list" class="max-h-64 overflow-y-auto grid grid-cols-3 gap-2 text-center text-xs"></div>
+            <button onclick="closeModal('modal-jackpot')" class="champagne-btn w-full py-2.5 rounded-xl text-xs">Close</button>
+        </div>
+    </div>
+
+    <!-- App Download Modal -->
+    <div id="modal-download" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="neo-card-highlight rounded-2xl max-w-sm w-full p-5 text-center space-y-3.5">
+            <div class="text-3xl">📲</div>
+            <h3 class="font-heading font-extrabold text-base champagne-text">KDBoss Matka Play App</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Fast live result alerts, clean chart history, and instant mobile navigation in one lightweight experience.
+            </p>
+            <button onclick="showToast('Demo build ready: Matka Play App package simulated.'); closeModal('modal-download')" class="champagne-btn w-full py-2.5 rounded-xl text-xs">
+                Get App Link
+            </button>
+            <button onclick="closeModal('modal-download')" class="slate-pill-btn w-full py-2 rounded-xl text-xs font-bold">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- VIP Modal -->
+    <div id="modal-vip" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+        <div class="neo-card-highlight rounded-2xl max-w-sm w-full p-5 text-center space-y-3.5">
+            <div class="text-3xl">⚡</div>
+            <h3 class="font-heading font-extrabold text-base text-emerald-300">KDBoss VIP Club</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Daily open-to-close ank &amp; panel chart notes updated for members.
+            </p>
+            <button onclick="closeModal('modal-vip')" class="emerald-btn w-full py-2.5 rounded-xl text-xs">Got It</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 border border-[#E2B866] text-[#FDE68A] text-xs font-bold shadow-2xl max-w-xs text-center"></div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        const STORAGE_KEY = 'kdboss_neo_dark_state_v1';
+
+        const DEFAULT_MARKETS = [
+            { name: 'KALYAN MORNING', result: '237-28-567', time: '11:59 AM - 12:59 PM', session: 'MORNING', highlight: true },
+            { name: 'MILAN MORNING', result: '177-52-255', time: '10:30 AM - 11:30 AM', session: 'MORNING', highlight: false },
+            { name: 'SRIDEVI', result: '880-68-369', time: '11:35 AM - 12:35 PM', session: 'DAY', highlight: false },
+            { name: 'MAIN BAZAR MORNING', result: '679-24-455', time: '11:15 AM - 12:15 PM', session: 'MORNING', highlight: false },
+            { name: 'MADHURI', result: '134-83-689', time: '11:45 AM - 12:45 PM', session: 'DAY', highlight: false },
+            { name: 'SRIDEVI MORNING', result: '479-08-134', time: '10:10 AM - 11:10 AM', session: 'MORNING', highlight: false },
+            { name: 'MAHARANI', result: '568-92-110', time: '12:15 PM - 02:15 PM', session: 'DAY', highlight: false },
+            { name: 'KARNATAKA DAY', result: '223-77-278', time: '10:00 AM - 11:00 AM', session: 'DAY', highlight: true },
+            { name: 'JIO MORNING', result: '348-58-350', time: '11:10 AM - 12:10 PM', session: 'MORNING', highlight: false },
+            { name: 'TIME BAZAR MORNING', result: '678-10-460', time: '11:10 AM - 12:10 PM', session: 'MORNING', highlight: false },
+            { name: 'MAIN SRIDEVI DAY', result: '144-84-220', time: '01:05 PM - 02:05 PM', session: 'DAY', highlight: false },
+            { name: 'TIME BAZAR', result: '677-00-145', time: '01:05 PM - 02:05 PM', session: 'DAY', highlight: false },
+            { name: 'TARA MUMBAI DAY', result: '267-58-440', time: '01:35 PM - 03:00 PM', session: 'DAY', highlight: false },
+            { name: 'PRABHAT', result: '269-70-334', time: '01:25 PM - 03:05 PM', session: 'DAY', highlight: true },
+            { name: 'DIAMOND', result: '349-69-180', time: '01:30 PM - 03:00 PM', session: 'DAY', highlight: false },
+            { name: 'TIME BAZAR DAY', result: '250-71-155', time: '02:45 PM - 04:45 PM', session: 'DAY', highlight: false },
+            { name: 'MILAN DAY', result: '449-73-229', time: '03:05 PM - 05:05 PM', session: 'DAY', highlight: false },
+            { name: 'MAIN BAZAR DAY', result: '128-14-590', time: '03:35 PM - 05:35 PM', session: 'DAY', highlight: false },
+            { name: 'KALYAN EXPRESS', result: '680-47-368', time: '03:30 PM - 05:30 PM', session: 'DAY', highlight: true },
+            { name: 'PUNA BAZAR', result: '100-10-244', time: '01:30 PM - 03:30 PM', session: 'DAY', highlight: false },
+            { name: 'NEW TIME BAZAR', result: '156-24-400', time: '01:00 PM - 02:00 PM', session: 'DAY', highlight: false },
+            { name: 'KALYAN', result: '133-71-579', time: '03:45 PM - 05:45 PM', session: 'DAY', highlight: true },
+            { name: 'SRIDEVI NIGHT', result: '158-45-140', time: '07:15 PM - 08:15 PM', session: 'NIGHT', highlight: false },
+            { name: 'DIAMOND NIGHT', result: '147-2', time: '08:00 PM - 09:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'MADHURI NIGHT', result: '149-40-569', time: '06:45 PM - 07:45 PM', session: 'NIGHT', highlight: false },
+            { name: 'NIGHT TIME BAZAR', result: '458-92-129', time: '08:45 PM - 10:45 PM', session: 'NIGHT', highlight: false },
+            { name: 'TARA MUMBAI NIGHT', result: '125-8', time: '08:30 PM - 10:30 PM', session: 'NIGHT', highlight: false },
+            { name: 'MILAN NIGHT', result: '113-53-157', time: '09:05 PM - 11:05 PM', session: 'NIGHT', highlight: false },
+            { name: 'RAJDHANI NIGHT', result: '158-46-259', time: '09:35 PM - 11:45 PM', session: 'NIGHT', highlight: false },
+            { name: 'KALYAN NIGHT', result: '178-69-144', time: '09:40 PM - 11:40 PM', session: 'NIGHT', highlight: true },
+            { name: 'RAJSHREE', result: '240-65-780', time: '11:15 AM - 12:15 PM', session: 'DAY', highlight: false },
+            { name: 'MAIN SRIDEVI', result: '790-61-579', time: '11:45 AM - 12:45 PM', session: 'DAY', highlight: false },
+            { name: 'MAHARANI DAY', result: '127-06-790', time: '05:15 PM - 07:15 PM', session: 'DAY', highlight: false },
+            { name: 'PAREL DAY', result: '170-84-789', time: '02:00 PM - 04:00 PM', session: 'DAY', highlight: false },
+            { name: 'BOMBAY DAY', result: '489-12-200', time: '01:50 PM - 02:50 PM', session: 'DAY', highlight: false },
+            { name: 'MAIN BAZAR', result: '120-38-134', time: '10:00 PM - 12:10 AM', session: 'NIGHT', highlight: true },
+            { name: 'MUMBAI NIGHT', result: '258-58-378', time: '09:00 PM - 11:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'SUPREME MORNING', result: '156-28-567', time: '01:35 PM - 02:35 PM', session: 'MORNING', highlight: false },
+            { name: 'SRIDEVI DAY', result: '240-63-120', time: '01:35 PM - 02:35 PM', session: 'DAY', highlight: false },
+            { name: 'PRABHAT NIGHT', result: '340-7', time: '08:20 PM - 10:20 PM', session: 'NIGHT', highlight: false },
+            { name: 'SUPER DAY', result: '500-55-690', time: '01:10 PM - 02:15 PM', session: 'DAY', highlight: false },
+            { name: 'MUMBAI EXPRESS', result: '169-65-249', time: '09:35 PM - 12:05 AM', session: 'NIGHT', highlight: true },
+            { name: 'MADHUR MORNING', result: '350-88-990', time: '11:30 AM - 12:30 PM', session: 'MORNING', highlight: false },
+            { name: 'MADHUR DAY', result: '677-08-116', time: '01:30 PM - 02:30 PM', session: 'DAY', highlight: false },
+            { name: 'MADHUR NIGHT', result: '149-4', time: '08:30 PM - 10:30 PM', session: 'NIGHT', highlight: false },
+            { name: 'OLD MAIN MUMBAI', result: '138-27-890', time: '09:35 PM - 11:35 PM', session: 'NIGHT', highlight: true },
+            { name: 'SHRI DAY', result: '670-35-168', time: '11:15 AM - 12:15 PM', session: 'DAY', highlight: false },
+            { name: 'SHRI NIGHT', result: '270-99-180', time: '01:20 PM - 02:20 PM', session: 'NIGHT', highlight: false },
+            { name: 'RATAN KHATRI', result: '345-24-590', time: '09:40 PM - 11:40 PM', session: 'NIGHT', highlight: true },
+            { name: 'WORLI MORNING', result: '580-33-355', time: '12:15 PM - 01:15 PM', session: 'MORNING', highlight: false },
+            { name: 'WORLI NIGHT', result: '357-5', time: '08:15 PM - 09:15 PM', session: 'NIGHT', highlight: false },
+            { name: 'MAHARANI NIGHT', result: '368-73-580', time: '10:15 PM - 12:15 AM', session: 'NIGHT', highlight: false },
+            { name: 'JAY SHREE DAY', result: '568-97-557', time: '11:21 AM - 12:21 PM', session: 'DAY', highlight: false },
+            { name: 'SRI DHANALAXMI', result: '239-42-345', time: '12:00 PM - 01:00 PM', session: 'DAY', highlight: false },
+            { name: 'BOMBAY NIGHT', result: '346-30-136', time: '09:35 PM - 12:05 AM', session: 'NIGHT', highlight: true },
+            { name: 'SUNDAY BAZAR', result: '259-62-147', time: '12:30 PM - 02:45 PM', session: 'DAY', highlight: false },
+            { name: 'PADMAVATHI', result: '590-43-148', time: '11:40 AM - 12:40 PM', session: 'DAY', highlight: false },
+            { name: 'PADMAVATHI NIGHT', result: '124-7', time: '07:45 PM - 08:45 PM', session: 'NIGHT', highlight: false },
+            { name: 'JIO DAY', result: '158-43-490', time: '01:35 PM - 02:35 PM', session: 'DAY', highlight: false },
+            { name: 'JIO NIGHT', result: '278-71-236', time: '07:00 PM - 08:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'BALAJI', result: '120-30-280', time: '11:20 AM - 12:20 PM', session: 'DAY', highlight: true },
+            { name: 'KAMDHENU', result: '688-29-126', time: '03:40 PM - 05:40 PM', session: 'DAY', highlight: false },
+            { name: 'KAMDHENU NIGHT', result: '257-46-178', time: '07:45 PM - 08:45 PM', session: 'NIGHT', highlight: false },
+            { name: 'SUPER NIGHT', result: '200-20-118', time: '09:35 PM - 11:35 PM', session: 'NIGHT', highlight: false },
+            { name: 'LUCKY DAY', result: '460-04-130', time: '12:45 PM - 02:05 PM', session: 'DAY', highlight: false },
+            { name: 'KALYAN SRIDEVI', result: '268-63-599', time: '11:30 AM - 12:30 PM', session: 'DAY', highlight: false },
+            { name: 'KALYAN SRIDEVI NIGHT', result: '233-86-349', time: '07:30 PM - 08:30 PM', session: 'NIGHT', highlight: false },
+            { name: 'KARNATAKA EVENING', result: '140-5', time: '08:00 PM - 09:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'CENTRAL MUMBAI', result: '168-50-479', time: '02:00 PM - 03:00 PM', session: 'DAY', highlight: false },
+            { name: 'MUMBAI DAY', result: '880-69-289', time: '02:05 PM - 03:05 PM', session: 'DAY', highlight: false },
+            { name: 'KOHINOOR DAY', result: '120-31-146', time: '02:35 PM - 04:35 PM', session: 'DAY', highlight: false },
+            { name: 'KOHINOOR NIGHT', result: '248-4', time: '08:35 PM - 10:35 PM', session: 'NIGHT', highlight: false },
+            { name: 'NEW TARA MUMBAI DAY', result: '356-49-199', time: '01:45 PM - 03:10 PM', session: 'DAY', highlight: false },
+            { name: 'STAR TARA MORNING', result: '134-87-467', time: '10:10 AM - 11:10 AM', session: 'MORNING', highlight: false },
+            { name: 'STAR TARA DAY', result: '788-38-378', time: '02:20 PM - 03:20 PM', session: 'DAY', highlight: false },
+            { name: 'STAR TARA NIGHT', result: '246-28-555', time: '07:30 PM - 09:30 PM', session: 'NIGHT', highlight: false },
+            { name: 'MAHAKAL MORNING', result: '679-25-339', time: '09:30 AM - 10:30 AM', session: 'MORNING', highlight: false },
+            { name: 'MAHAKAL', result: '680-48-279', time: '04:02 PM - 05:02 PM', session: 'DAY', highlight: false },
+            { name: 'MAHAKAL NIGHT', result: '789-4', time: '08:00 PM - 09:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'MONEY BAZAR', result: '489-10-235', time: '11:30 AM - 12:30 PM', session: 'DAY', highlight: false },
+            { name: 'RADIO NIGHT', result: '368-74-356', time: '05:00 PM - 06:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'NEW RATAN DAY', result: '337-36-123', time: '01:00 PM - 02:00 PM', session: 'DAY', highlight: false },
+            { name: 'NEW RATAN NIGHT', result: '236-12-345', time: '09:00 PM - 11:00 PM', session: 'NIGHT', highlight: false },
+            { name: 'BANGALORE DAY', result: '178-63-238', time: '11:05 AM - 12:05 PM', session: 'DAY', highlight: false },
+            { name: 'BANGALORE NIGHT', result: '480-26-330', time: '07:05 PM - 08:05 PM', session: 'NIGHT', highlight: false },
+            { name: 'DAY JANTA', result: '270-96-457', time: '03:15 PM - 05:15 PM', session: 'DAY', highlight: false },
+            { name: 'NIGHT JANTA', result: '140-5', time: '08:30 PM - 10:30 PM', session: 'NIGHT', highlight: false },
+            { name: 'METRO', result: '226-04-167', time: '02:45 PM - 04:45 PM', session: 'DAY', highlight: false },
+            { name: 'KIRTI', result: '234-91-227', time: '02:00 PM - 03:00 PM', session: 'DAY', highlight: false },
+            { name: 'TAQDEER BAZAR', result: '245-11-560', time: '01:28 PM - 03:28 PM', session: 'DAY', highlight: false },
+            { name: 'MALWA MORNING', result: '369-82-345', time: '11:15 AM - 12:15 PM', session: 'MORNING', highlight: false },
+            { name: 'ANANT DAY', result: '156-29-180', time: '12:00 PM - 01:00 PM', session: 'DAY', highlight: false }
+        ];
+
+        const LIVE_FEATURED_MARKETS = [
+            { name: 'KALYAN SRIDEVI NIGHT', result: '233-86-349', note: 'Live Night Update' },
+            { name: 'KAMAL NIGHT', result: '134-82-147', note: 'Fast Night Result' },
+            { name: 'KAMDHENU NIGHT', result: '257-46-178', note: 'Open - Jodi - Close' },
+            { name: 'KOHINOOR NIGHT', result: '248-4', note: 'Single Ank Live' },
+            { name: 'MAHADEVI NIGHT', result: '190-0', note: 'Live Night Chart' },
+            { name: 'MANGAL NIGHT', result: '257-4', note: 'Verified Result' }
+        ];
+
+        const GUESSING_CARDS = [
+            { market: 'MILAN MORNING', ank: '4-9-5-0', panels: '347-379-126-230-280', jodis: '45-40-95-90-54-59-04-09' },
+            { market: 'KALYAN MORNING', ank: '1-4-7-0', panels: '290-347-124-569', jodis: '11-45-49-72-48-05' },
+            { market: 'TIME BAZAR', ank: '4-9-2-7', panels: '347-379-126-246-467', jodis: '42-47-92-97-24-29-74-79' },
+            { market: 'MILAN DAY', ank: '3-8-1-6', panels: '120-170-558-290-240', jodis: '31-36-81-86-13-18-63-68' },
+            { market: 'KALYAN', ank: '1-6-3-8', panels: '290-240-355-558-134', jodis: '13-18-63-68-31-36-81-86' },
+            { market: 'MILAN NIGHT', ank: '2-7-3-8', panels: '246-467-890-237-288', jodis: '23-28-73-78-32-37-82-87' }
+        ];
+
+        const MAIN_STARLINE_ROWS = [
+            ['09:05 AM', '123-6', '03:05 PM', '159-5'],
+            ['10:05 AM', '225-9', '04:05 PM', '580-3'],
+            ['11:05 AM', '489-1', '05:05 PM', '148-3'],
+            ['12:05 PM', '135-9', '06:05 PM', '570-2'],
+            ['01:05 PM', '227-1', '07:05 PM', '267-5'],
+            ['02:05 PM', '557-7', '08:05 PM', '246-2']
+        ];
+
+        const RAJSHREE_STARLINE_ROWS = [
+            ['09:45 AM', '260-8', '03:45 PM', '468-8'],
+            ['10:45 AM', '890-7', '04:45 PM', '390-2'],
+            ['11:45 AM', '129-2', '05:45 PM', '259-6'],
+            ['12:45 PM', '457-6', '06:45 PM', '559-9'],
+            ['01:45 PM', '150-6', '07:45 PM', '290-1'],
+            ['02:45 PM', '249-5', '08:45 PM', '---']
+        ];
+
+        const BOMBAY_36_ROWS = [
+            ['11:00 AM', '116-8', '11:15 AM', '230-5'],
+            ['11:30 AM', '348-5', '11:45 AM', '270-9'],
+            ['12:00 PM', '380-1', '12:15 PM', '146-1'],
+            ['12:30 PM', '668-0', '12:45 PM', '556-6'],
+            ['01:00 PM', '168-5', '01:15 PM', '456-5'],
+            ['01:30 PM', '779-3', '01:45 PM', '459-8']
+        ];
+
+        const CHART_NAMES = [
+            'Time Chart', 'Sridevi Chart', 'Kalyan Morning Chart', 'Madhuri Chart',
+            'Kalyan Chart', 'Sridevi Night Chart', 'Kalyan Night Chart', 'Old Main Mumbai Chart',
+            'Main Bazar Chart', 'Milan Morning Chart', 'Milan Day Chart', 'Milan Night Chart',
+            'Madhuri Night Chart', 'Madhur Morning Chart', 'Madhur Day Chart', 'Madhur Night Chart',
+            'Rajdhani Night Chart'
+        ];
+
+        function createDefaultState() {
+            return {
+                goldenAnk: '4-9-1-6',
+                finalAnk: [
+                    { market: 'KALYAN NIGHT', ank: '6' },
+                    { market: 'BOMBAY DAY', ank: '4' },
+                    { market: 'MAIN BAZAR', ank: '4' }
+                ],
+                jackpotLatest: { num: '2 ♠', time: '12:05 AM' },
+                jackpotRecent: [
+                    { time: '12:00 AM', val: '10 ♠', tone: 'white' },
+                    { time: '11:55 PM', val: '5 ♣', tone: 'emerald' },
+                    { time: '11:50 PM', val: '7 ♥', tone: 'gold' },
+                    { time: '11:45 PM', val: '10 ♥', tone: 'gold' },
+                    { time: '11:40 PM', val: '8 ♠', tone: 'white' }
+                ],
+                markets: DEFAULT_MARKETS.map((m) => ({ ...m }))
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createDefaultState();
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.markets)) return createDefaultState();
+                return { ...createDefaultState(), ...parsed };
+            } catch (e) {
+                return createDefaultState();
+            }
+        }
+
+        let state = loadState();
+        let activeSessionFilter = 'ALL';
+
+        function updateClock() {
+            const el = document.getElementById('header-time');
+            if (!el) return;
+            const now = new Date();
+            el.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function openMarketChart(name, typeLabel) {
+            const titleEl = document.getElementById('chart-modal-title');
+            const typeEl = document.getElementById('chart-modal-type');
+            const gridEl = document.getElementById('chart-modal-grid');
+            if (!titleEl || !typeEl || !gridEl) return;
+
+            titleEl.textContent = name.toUpperCase();
+            typeEl.textContent = typeLabel;
+            const sampleCodes = [
+                '14', '68', '29', '83', '50', '92', '47', '05', '71', '36',
+                '24', '88', '61', '19', '53', '74', '02', '96', '38', '65',
+                '49', '12', '80', '57', '26', '93', '64', '18', '77', '41'
+            ];
+            gridEl.innerHTML = sampleCodes.map((code) => `
+                <div class="py-2 rounded-lg bg-slate-900 border border-slate-800 text-[#FDE68A] font-bold">${code}</div>
+            `).join('');
+            openModal('modal-chart');
+        }
+
+        function openJackpotHistoryModal() {
+            const container = document.getElementById('jackpot-history-list');
+            if (!container) return;
+            const slots = ['09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '02:00 PM', '04:00 PM', '06:00 PM', '08:00 PM', '10:00 PM', '11:45 PM', '12:00 AM', '12:05 AM'];
+            const vals = ['4 ♠', '9 ♥', '1 ♣', '7 ♦', '6 ♠', '3 ♥', '8 ♣', '0 ♦', '5 ♥', '10 ♥', '10 ♠', state.jackpotLatest.num];
+            container.innerHTML = slots.map((t, i) => `
+                <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
+                    <div class="text-[10px] text-slate-400">${t}</div>
+                    <div class="font-heading font-extrabold text-sm text-[#FDE68A] mt-0.5">${vals[i]}</div>
+                </div>
+            `).join('');
+            openModal('modal-jackpot');
+        }
+
+        function syncHeaderSummary() {
+            const goldenEl = document.getElementById('display-golden-ank');
+            const finalEl = document.getElementById('display-final-ank');
+            const jNumEl = document.getElementById('jackpot-latest-num');
+            const jTimeEl = document.getElementById('jackpot-latest-time');
+            const badgeEl = document.getElementById('market-count-badge');
+
+            if (goldenEl) goldenEl.textContent = state.goldenAnk;
+            if (finalEl && Array.isArray(state.finalAnk)) {
+                finalEl.innerHTML = state.finalAnk.map((item) => `
+                    <div>${item.market} - <span class="text-[#FDE68A] font-extrabold">${item.ank}</span></div>
+                `).join('');
+            }
+            if (jNumEl) jNumEl.textContent = state.jackpotLatest.num;
+            if (jTimeEl) jTimeEl.textContent = state.jackpotLatest.time;
+            if (badgeEl) badgeEl.textContent = String(state.markets.length);
+        }
+
+        function renderJackpotStrip() {
+            const strip = document.getElementById('jackpot-recent-strip');
+            if (!strip) return;
+            strip.innerHTML = state.jackpotRecent.map((item) => {
+                const colorClass = item.tone === 'emerald'
+                    ? 'text-emerald-400'
+                    : item.tone === 'gold'
+                        ? 'text-[#FDE68A]'
+                        : 'text-white';
+                return `
+                    <div class="min-w-[68px] px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-center shrink-0">
+                        <span class="block text-[9px] text-slate-400 font-semibold">${item.time}</span>
+                        <strong class="block font-heading font-extrabold text-xs ${colorClass} mt-0.5">${item.val}</strong>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLiveResultCards() {
+            const grid = document.getElementById('live-result-grid');
+            if (!grid) return;
+            grid.innerHTML = LIVE_FEATURED_MARKETS.map((item, idx) => `
+                <div class="neo-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="font-heading font-extrabold text-xs sm:text-sm text-[#FDE68A] truncate">${item.name}</div>
+                        <div class="font-heading font-extrabold text-lg sm:text-xl text-white tracking-wider mt-0.5">${item.result}</div>
+                        <div class="text-[10px] text-slate-400">${item.note}</div>
+                    </div>
+                    <button id="live-ref-${idx}" onclick="refreshLiveCard(${idx})" class="slate-pill-btn px-3 py-2 rounded-xl text-xs font-extrabold shrink-0">
+                        Refresh
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function refreshLiveCard(idx) {
+            const btn = document.getElementById(`live-ref-${idx}`);
+            if (btn) {
+                btn.classList.add('spin-once');
+                setTimeout(() => btn.classList.remove('spin-once'), 600);
+            }
+            const target = LIVE_FEATURED_MARKETS[idx];
+            if (target) {
+                showToast(`${target.name}: ${target.result} (Live)`);
+            }
+        }
+
+        function setSessionFilter(session) {
+            activeSessionFilter = session;
+            ['ALL', 'MORNING', 'DAY', 'NIGHT'].forEach((s) => {
+                const btn = document.getElementById(`filter-${s}`);
+                if (!btn) return;
+                if (s === session) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold champagne-btn shrink-0';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold slate-pill-btn shrink-0';
+                }
+            });
+            renderAllMarketsGrid();
+        }
+
+        function renderAllMarketsGrid() {
+            const grid = document.getElementById('all-markets-grid');
+            if (!grid) return;
+
+            const queryEl = document.getElementById('market-search-input');
+            const q = (queryEl ? queryEl.value : '').trim().toLowerCase();
+
+            const filtered = state.markets.filter((m) => {
+                const matchesSession = activeSessionFilter === 'ALL' || m.session === activeSessionFilter;
+                const matchesQuery = !q || m.name.toLowerCase().includes(q) || m.result.toLowerCase().includes(q);
+                return matchesSession && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full neo-card rounded-2xl p-5 text-center text-xs text-slate-400">No matching market found.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((m) => {
+                const cardClass = m.highlight ? 'neo-card-highlight' : 'neo-card';
+                const safeName = m.name.replace(/'/g, "\\'");
+                return `
+                    <div class="${cardClass} rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                        <button onclick="openMarketChart('${safeName}', 'Jodi Chart')" class="slate-pill-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">
+                            Jodi
+                        </button>
+                        <div class="text-center min-w-0 flex-1">
+                            <div class="font-heading font-extrabold text-xs sm:text-sm text-[#FDE68A] truncate">${m.name}</div>
+                            <div class="font-heading font-extrabold text-base sm:text-lg text-white tracking-wider mt-0.5">${m.result}</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5">${m.time}</div>
+                        </div>
+                        <button onclick="openMarketChart('${safeName}', 'Panel Chart')" class="slate-pill-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0">
+                            Panel
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderGuessingCards() {
+            const grid = document.getElementById('guessing-cards-grid');
+            if (!grid) return;
+            grid.innerHTML = GUESSING_CARDS.map((g) => `
+                <div class="neo-card rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-emerald-900/80 via-emerald-800/70 to-emerald-900/80 border-b border-emerald-500/35 py-2 px-3 text-center">
+                        <h3 class="font-heading font-extrabold text-xs sm:text-sm text-emerald-200 tracking-wide">
+                            ${g.market}
+                        </h3>
+                    </div>
+                    <div class="p-3 text-center space-y-1.5 text-xs">
+                        <div class="font-heading font-extrabold text-base text-[#FDE68A] tracking-widest">${g.ank}</div>
+                        <div class="font-mono text-[11px] text-slate-200 break-words">${g.panels}</div>
+                        <div class="font-mono text-[11px] text-emerald-300 break-words">${g.jodis}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function fillFourColTable(tbodyId, rows) {
+            const tbody = document.getElementById(tbodyId);
+            if (!tbody) return;
+            tbody.innerHTML = rows.map((r) => `
+                <tr>
+                    <td class="py-2 px-2 text-slate-400">${r[0]}</td>
+                    <td class="py-2 px-2 text-[#FDE68A] font-extrabold">${r[1]}</td>
+                    <td class="py-2 px-2 text-slate-400">${r[2]}</td>
+                    <td class="py-2 px-2 text-emerald-300 font-extrabold">${r[3]}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderScheduleTables() {
+            fillFourColTable('main-starline-body', MAIN_STARLINE_ROWS);
+            fillFourColTable('rajshree-starline-body', RAJSHREE_STARLINE_ROWS);
+            fillFourColTable('bombay-36-body', BOMBAY_36_ROWS);
+        }
+
+        function renderChartDirectories() {
+            const jodiList = document.getElementById('jodi-charts-list');
+            const panelList = document.getElementById('panel-charts-list');
+            if (jodiList) {
+                jodiList.innerHTML = CHART_NAMES.map((name) => `
+                    <button onclick="openMarketChart('${name.replace(/'/g, "\\'")}', 'Jodi Chart')" class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-[#E2B866]/50 text-left text-slate-200 hover:text-[#FDE68A] font-semibold truncate">
+                        ${name}
+                    </button>
+                `).join('');
+            }
+            if (panelList) {
+                panelList.innerHTML = CHART_NAMES.map((name) => {
+                    const panelLabel = name.replace('Chart', 'Panel Chart');
+                    return `
+                        <button onclick="openMarketChart('${panelLabel.replace(/'/g, "\\'")}', 'Panel Chart')" class="p-2 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-400/50 text-left text-slate-200 hover:text-emerald-300 font-semibold truncate">
+                            ${panelLabel}
+                        </button>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Initial Boot
+        document.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            syncHeaderSummary();
+            renderJackpotStrip();
+            renderLiveResultCards();
+            renderAllMarketsGrid();
+            renderGuessingCards();
+            renderScheduleTables();
+            renderChartDirectories();
+        });
+    </script>
 </body>
 </html>
