@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KDBOSS.NET — Private Admin Console</title>
+  <title>KDBOSS.NET — Owner Admin Console</title>
   <style>
     :root {
-      --bg: #0f131a;
-      --card: #171d28;
-      --input: #10151e;
-      --gold: #e5c158;
-      --text: #f3f5f8;
-      --muted: #9aa4b2;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-inner: #0d121d;
+      --gold: #eab308;
+      --gold-soft: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(234, 179, 8, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --ok: #22c55e;
       --err: #ef4444;
     }
@@ -27,157 +29,294 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px;
+      padding: 14px;
+      line-height: 1.4;
     }
 
     .wrap {
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
-    .card {
-      background: var(--card);
+    /* Header Banner matching KDBOSS.NET */
+    .hero-card {
+      background: linear-gradient(180deg, #161e2e 0%, #101622 100%);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
-    h1 {
-      font-size: 18px;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      margin-top: 10px;
-    }
-
-    input {
-      width: 100%;
-      background: var(--input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-    }
-
-    .market-editor {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-      background: rgba(16, 21, 30, 0.65);
-    }
-
-    .market-title {
-      font-size: 14px;
+    .brand-tag {
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 1.5px;
       color: var(--gold);
+      text-transform: uppercase;
       margin-bottom: 6px;
     }
 
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .admin-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #111827;
+      background: var(--gold);
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Stat / Board Cards matching index.html */
+    .board-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .board-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .board-input {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      display: block;
+      background: var(--card-inner);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .board-input:focus,
+    .small-input:focus {
+      outline: none;
+      border-color: var(--gold-soft);
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2);
+    }
+
+    .sub-input {
+      margin-top: 8px;
+      max-width: 240px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+
+    .board-foot {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Section Header matching Live Matka Result Board */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 18px 2px 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--gold);
+    }
+
+    /* Market Row Cards */
+    .market-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .market-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .market-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .pill-input {
+      background: #1b2232;
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      width: 175px;
+    }
+
+    .small-input {
+      width: 100%;
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
     .btn {
-      margin-top: 12px;
       width: 100%;
       border: none;
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
+      margin-top: 10px;
+      letter-spacing: 0.3px;
     }
 
     .btn-gold {
-      background: var(--gold);
-      color: #11151c;
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      color: #0b0f17;
     }
 
     .btn-dark {
-      background: #252f40;
+      background: #1a2234;
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
     }
 
     .msg {
       margin-top: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      text-align: center;
     }
 
     .ok { color: var(--ok); }
     .err { color: var(--err); }
     .hidden { display: none; }
+
+    /* Lock Screen */
+    .lock-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .lock-input {
+      width: 100%;
+      max-width: 280px;
+      margin: 12px auto 4px;
+      display: block;
+      background: var(--card-inner);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 3px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div id="lockScreen" class="card">
-      <h1>KDBOSS.NET Admin Lock</h1>
-      <p class="sub">Enter your owner PIN to open result controls.</p>
-      <label for="pinInput">Owner PIN</label>
-      <input type="password" id="pinInput" placeholder="Enter PIN (default: 1234)" />
+    <!-- Top Banner -->
+    <div class="hero-card">
+      <div class="brand-tag">KDBOSS.NET</div>
+      <div class="hero-title">Welcome to Kdboss international !!</div>
+      <div class="hero-sub">Satta Matka Fast Result</div>
+      <div class="admin-badge">PRIVATE OWNER CONSOLE</div>
+    </div>
+
+    <!-- Lock Screen -->
+    <div id="lockScreen" class="lock-box">
+      <div class="board-label">OWNER SECURITY LOCK</div>
+      <p style="font-size:13px; color:var(--muted);">Apna Owner PIN daal kar result board kholein.</p>
+      <input type="password" id="pinInput" class="lock-input" placeholder="••••" />
       <button class="btn btn-gold" onclick="unlockPanel()">Unlock Console</button>
       <div id="lockMsg" class="msg"></div>
     </div>
 
+    <!-- Admin Control Panel in Original Card Style -->
     <div id="panelScreen" class="hidden">
-      <div class="card">
-        <h1>Top Board &amp; Lucky Numbers</h1>
-        <p class="sub">Update values shown on KDBOSS.NET</p>
-
-        <div class="row-2">
-          <div>
-            <label for="luckyInput">Today Lucky Number</label>
-            <input type="text" id="luckyInput" />
-          </div>
-          <div>
-            <label for="finalAnkInput">Final Ank</label>
-            <input type="text" id="finalAnkInput" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div>
-            <label for="jackpotInput">Kalyan Jackpot Live</label>
-            <input type="text" id="jackpotInput" />
-          </div>
-          <div>
-            <label for="jackpotTimeInput">Jackpot Status / Time</label>
-            <input type="text" id="jackpotTimeInput" />
-          </div>
-        </div>
+      <div class="board-card">
+        <div class="board-label">TODAY LUCKY NUMBER</div>
+        <input type="text" id="luckyInput" class="board-input" />
+        <div class="board-foot">Daily Fast Update</div>
       </div>
 
-      <div class="card">
-        <h1>Markets Result Update</h1>
-        <p class="sub">Edit market timing or result (e.g. 236 - 19 - 379)</p>
-        <div id="marketsEditor"></div>
-        <button class="btn btn-gold" onclick="saveAllChanges()">Save All Results</button>
-        <div id="saveMsg" class="msg"></div>
+      <div class="board-card">
+        <div class="board-label">KALYAN JACKPOT LIVE</div>
+        <input type="text" id="jackpotInput" class="board-input" />
+        <input type="text" id="jackpotTimeInput" class="board-input sub-input" placeholder="Live Board" />
       </div>
 
-      <div class="card">
-        <h1>Change Owner PIN</h1>
-        <label for="newPinInput">New PIN (min 4 characters)</label>
-        <input type="password" id="newPinInput" placeholder="Enter new PIN" />
+      <div class="board-card">
+        <div class="board-label">FINAL ANK</div>
+        <input type="text" id="finalAnkInput" class="board-input" />
+        <div class="board-foot">Updated Chart</div>
+      </div>
+
+      <div class="section-head">Live Matka Result Board (Edit)</div>
+      <div id="marketsEditor"></div>
+
+      <button class="btn btn-gold" onclick="saveAllChanges()">Save All Results</button>
+      <div id="saveMsg" class="msg"></div>
+
+      <!-- Private Owner PIN Settings -->
+      <div class="section-head">Owner PIN Security</div>
+      <div class="market-card">
+        <label class="field-label" for="newPinInput">New Owner PIN (min 4 characters)</label>
+        <input type="password" id="newPinInput" class="small-input" placeholder="Enter new PIN" />
         <button class="btn btn-dark" onclick="changeOwnerPin()">Update PIN</button>
         <button class="btn btn-dark" onclick="lockPanel()">Lock Console</button>
         <div id="pinMsg" class="msg"></div>
@@ -255,18 +394,13 @@
       editor.innerHTML = data.markets
         .map(
           (m, idx) => `
-          <div class="market-editor">
-            <div class="market-title">${escapeAttr(m.name)}</div>
-            <div class="row-2">
-              <div>
-                <label>Timing</label>
-                <input type="text" data-time-idx="${idx}" value="${escapeAttr(m.time)}" />
-              </div>
-              <div>
-                <label>Result</label>
-                <input type="text" data-res-idx="${idx}" value="${escapeAttr(m.result)}" />
-              </div>
+          <div class="market-card">
+            <div class="market-top">
+              <div class="market-name">${escapeAttr(m.name)}</div>
+              <input type="text" class="pill-input" data-res-idx="${idx}" value="${escapeAttr(m.result)}" />
             </div>
+            <label class="field-label">Market Timing</label>
+            <input type="text" class="small-input" data-time-idx="${idx}" value="${escapeAttr(m.time)}" />
           </div>
         `
         )
