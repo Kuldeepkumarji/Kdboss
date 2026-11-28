@@ -19,11 +19,7 @@
       --err: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -33,10 +29,7 @@
       line-height: 1.4;
     }
 
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 680px; margin: 0 auto; }
 
     .hero-card {
       background: linear-gradient(180deg, #161e2e 0%, #101622 100%);
@@ -57,18 +50,8 @@
       margin-bottom: 6px;
     }
 
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .hero-sub {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gold-soft);
-    }
+    .hero-title { font-size: 20px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+    .hero-sub { font-size: 13px; font-weight: 600; color: var(--gold-soft); }
 
     .admin-badge {
       display: inline-block;
@@ -116,8 +99,7 @@
       letter-spacing: 1px;
     }
 
-    .board-input:focus,
-    .small-input:focus {
+    .board-input:focus, .small-input:focus {
       outline: none;
       border-color: var(--gold-soft);
       box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2);
@@ -132,11 +114,7 @@
       padding: 6px 10px;
     }
 
-    .board-foot {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .board-foot { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
     .section-head {
       display: flex;
@@ -167,12 +145,7 @@
       margin-bottom: 10px;
     }
 
-    .market-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-    }
+    .market-name { font-size: 15px; font-weight: 800; color: #ffffff; letter-spacing: 0.4px; }
 
     .pill-input {
       background: #1b2232;
@@ -196,12 +169,7 @@
       font-size: 13px;
     }
 
-    .field-label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    .field-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
 
     .btn {
       width: 100%;
@@ -215,24 +183,10 @@
       letter-spacing: 0.3px;
     }
 
-    .btn-gold {
-      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
-      color: #0b0f17;
-    }
+    .btn-gold { background: linear-gradient(180deg, #facc15 0%, #eab308 100%); color: #0b0f17; }
+    .btn-dark { background: #1a2234; color: var(--text); border: 1px solid var(--border-subtle); }
 
-    .btn-dark {
-      background: #1a2234;
-      color: var(--text);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
-
+    .msg { margin-top: 10px; font-size: 13px; font-weight: 700; text-align: center; }
     .ok { color: var(--ok); }
     .err { color: var(--err); }
     .hidden { display: none; }
@@ -274,7 +228,7 @@
       <div class="board-label">OWNER SECURITY LOCK</div>
       <p style="font-size:13px; color:var(--muted);">Apna Owner PIN daal kar result board kholein.</p>
       <input type="password" id="pinInput" class="lock-input" placeholder="••••" />
-      <button class="btn btn-gold" onclick="unlockPanel()">Unlock Console</button>
+      <button type="button" class="btn btn-gold" onclick="unlockPanel()">Unlock Console</button>
       <div id="lockMsg" class="msg"></div>
     </div>
 
@@ -300,40 +254,24 @@
       <div class="section-head">Live Matka Result Board (Edit)</div>
       <div id="marketsEditor"></div>
 
-      <button class="btn btn-gold" id="saveBtn" onclick="saveAllChanges()">Save & Publish Live</button>
+      <button type="button" class="btn btn-gold" id="saveBtn" onclick="saveAllChanges()">Save & Publish Live</button>
       <div id="saveMsg" class="msg"></div>
 
       <div class="section-head">Owner PIN Security</div>
       <div class="market-card">
         <label class="field-label" for="newPinInput">New Owner PIN (min 4 characters)</label>
         <input type="password" id="newPinInput" class="small-input" placeholder="Enter new PIN" />
-        <button class="btn btn-dark" onclick="changeOwnerPin()">Update PIN</button>
-        <button class="btn btn-dark" onclick="lockPanel()">Lock Console</button>
+        <button type="button" class="btn btn-dark" onclick="changeOwnerPin()">Update PIN</button>
+        <button type="button" class="btn btn-dark" onclick="lockPanel()">Lock Console</button>
         <div id="pinMsg" class="msg"></div>
       </div>
     </div>
   </div>
 
-  <script type="module">
-    const base = "https://www.gstatic." + "com/firebasejs/10.7.1/";
-    const { initializeApp } = await import(base + "firebase-app.js");
-    const { getDatabase, ref, set, get } = await import(base + "firebase-database.js");
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn3eyaMC7m2D-i1Arh21ixQSmmI2Y2Oww",
-      authDomain: "kdboss-live.firebaseapp." + "com",
-      databaseURL: "https://kdboss-live-default-rtdb.firebaseio." + "com",
-      projectId: "kdboss-live",
-      storageBucket: "kdboss-live.firebasestorage.app",
-      messagingSenderId: "91878847904",
-      appId: "1:91878847904:web:598290cad4171f7c55a0c5",
-      measurementId: "G-9ZJF7Z2WJM"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const DATA_REF = ref(db, "kdboss_live_data");
-    const PIN_REF = ref(db, "kdboss_admin_pin");
+  <script>
+    const DB_BASE = "https://kdboss-live-default-rtdb.firebaseio." + "com";
+    const DATA_URL = DB_BASE + "/kdboss_live_data.json";
+    const PIN_URL = DB_BASE + "/kdboss_admin_pin.json";
 
     const DEFAULT_DATA = {
       luckyNumber: "3 - 8 - 1 - 6",
@@ -353,14 +291,41 @@
 
     let currentLiveData = DEFAULT_DATA;
 
-    window.unlockPanel = async function () {
+    async function unlockPanel() {
       const entered = document.getElementById("pinInput").value.trim();
       const msg = document.getElementById("lockMsg");
       msg.textContent = "Checking PIN...";
       msg.className = "msg";
 
       try {
-        const pinSnap = await get(PIN_REF);
-        const savedPin = pinSnap.exists() ? String(pinSnap.val()) : "1234";
+        const res = await fetch(PIN_URL);
+        const cloudPin = await res.json();
+        const savedPin = cloudPin ? String(cloudPin) : "1234";
 
         if (entered === savedPin) {
+          document.getElementById("lockScreen").classList.add("hidden");
+          document.getElementById("panelScreen").classList.remove("hidden");
+          msg.textContent = "";
+          await loadLiveForm();
+        } else {
+          msg.textContent = "Galat PIN hai.";
+          msg.className = "msg err";
+        }
+      } catch (err) {
+        msg.textContent = "Internet ya Firebase connection error!";
+        msg.className = "msg err";
+      }
+    }
+
+    function lockPanel() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("panelScreen").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    async function loadLiveForm() {
+      try {
+        const res = await fetch(DATA_URL);
+        const parsed = await res.json();
+        if (parsed) {
+    
