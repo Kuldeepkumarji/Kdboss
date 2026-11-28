@@ -38,7 +38,6 @@
       margin: 0 auto;
     }
 
-    /* Header Banner matching KDBOSS.NET */
     .hero-card {
       background: linear-gradient(180deg, #161e2e 0%, #101622 100%);
       border: 1px solid var(--border);
@@ -83,7 +82,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Stat / Board Cards matching index.html */
     .board-card {
       background: var(--card);
       border: 1px solid var(--border-subtle);
@@ -140,7 +138,6 @@
       margin-top: 8px;
     }
 
-    /* Section Header matching Live Matka Result Board */
     .section-head {
       display: flex;
       align-items: center;
@@ -153,7 +150,6 @@
       border-left: 4px solid var(--gold);
     }
 
-    /* Market Row Cards */
     .market-card {
       background: var(--card);
       border: 1px solid var(--border-subtle);
@@ -207,7 +203,6 @@
       margin-bottom: 4px;
     }
 
-    /* Buttons */
     .btn {
       width: 100%;
       border: none;
@@ -242,7 +237,6 @@
     .err { color: var(--err); }
     .hidden { display: none; }
 
-    /* Lock Screen */
     .lock-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -269,15 +263,13 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- Top Banner -->
     <div class="hero-card">
       <div class="brand-tag">KDBOSS.NET</div>
       <div class="hero-title">Welcome to Kdboss international !!</div>
       <div class="hero-sub">Satta Matka Fast Result</div>
-      <div class="admin-badge">PRIVATE OWNER CONSOLE</div>
+      <div class="admin-badge">PRIVATE OWNER CONSOLE (LIVE CLOUD)</div>
     </div>
 
-    <!-- Lock Screen -->
     <div id="lockScreen" class="lock-box">
       <div class="board-label">OWNER SECURITY LOCK</div>
       <p style="font-size:13px; color:var(--muted);">Apna Owner PIN daal kar result board kholein.</p>
@@ -286,7 +278,6 @@
       <div id="lockMsg" class="msg"></div>
     </div>
 
-    <!-- Admin Control Panel in Original Card Style -->
     <div id="panelScreen" class="hidden">
       <div class="board-card">
         <div class="board-label">TODAY LUCKY NUMBER</div>
@@ -309,10 +300,9 @@
       <div class="section-head">Live Matka Result Board (Edit)</div>
       <div id="marketsEditor"></div>
 
-      <button class="btn btn-gold" onclick="saveAllChanges()">Save All Results</button>
+      <button class="btn btn-gold" id="saveBtn" onclick="saveAllChanges()">Save & Publish Live</button>
       <div id="saveMsg" class="msg"></div>
 
-      <!-- Private Owner PIN Settings -->
       <div class="section-head">Owner PIN Security</div>
       <div class="market-card">
         <label class="field-label" for="newPinInput">New Owner PIN (min 4 characters)</label>
@@ -324,9 +314,26 @@
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "kdboss_net_state_v1";
-    const PIN_KEY = "kdboss_net_admin_pin_v1";
+  <script type="module">
+    const base = "https://www.gstatic." + "com/firebasejs/10.7.1/";
+    const { initializeApp } = await import(base + "firebase-app.js");
+    const { getDatabase, ref, set, get } = await import(base + "firebase-database.js");
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDn3eyaMC7m2D-i1Arh21ixQSmmI2Y2Oww",
+      authDomain: "kdboss-live.firebaseapp." + "com",
+      databaseURL: "https://kdboss-live-default-rtdb.firebaseio." + "com",
+      projectId: "kdboss-live",
+      storageBucket: "kdboss-live.firebasestorage.app",
+      messagingSenderId: "91878847904",
+      appId: "1:91878847904:web:598290cad4171f7c55a0c5",
+      measurementId: "G-9ZJF7Z2WJM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const DATA_REF = ref(db, "kdboss_live_data");
+    const PIN_REF = ref(db, "kdboss_admin_pin");
 
     const DEFAULT_DATA = {
       luckyNumber: "3 - 8 - 1 - 6",
@@ -344,118 +351,16 @@
       ]
     };
 
-    function getSavedPin() {
-      return localStorage.getItem(PIN_KEY) || "1234";
-    }
+    let currentLiveData = DEFAULT_DATA;
 
-    function unlockPanel() {
+    window.unlockPanel = async function () {
       const entered = document.getElementById("pinInput").value.trim();
       const msg = document.getElementById("lockMsg");
-      if (entered === getSavedPin()) {
-        document.getElementById("lockScreen").classList.add("hidden");
-        document.getElementById("panelScreen").classList.remove("hidden");
-        msg.textContent = "";
-        populateForm();
-      } else {
-        msg.textContent = "Galat PIN hai.";
-        msg.className = "msg err";
-      }
-    }
+      msg.textContent = "Checking PIN...";
+      msg.className = "msg";
 
-    function lockPanel() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("panelScreen").classList.add("hidden");
-      document.getElementById("lockScreen").classList.remove("hidden");
-    }
-
-    function getCurrentData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return DEFAULT_DATA;
-        const parsed = JSON.parse(raw);
-        return {
-          ...DEFAULT_DATA,
-          ...parsed,
-          markets: Array.isArray(parsed.markets) && parsed.markets.length ? parsed.markets : DEFAULT_DATA.markets
-        };
-      } catch (e) {
-        return DEFAULT_DATA;
-      }
-    }
+        const pinSnap = await get(PIN_REF);
+        const savedPin = pinSnap.exists() ? String(pinSnap.val()) : "1234";
 
-    function populateForm() {
-      const data = getCurrentData();
-      document.getElementById("luckyInput").value = data.luckyNumber;
-      document.getElementById("finalAnkInput").value = data.finalAnk;
-      document.getElementById("jackpotInput").value = data.jackpotResult;
-      document.getElementById("jackpotTimeInput").value = data.jackpotTime;
-
-      const editor = document.getElementById("marketsEditor");
-      editor.innerHTML = data.markets
-        .map(
-          (m, idx) => `
-          <div class="market-card">
-            <div class="market-top">
-              <div class="market-name">${escapeAttr(m.name)}</div>
-              <input type="text" class="pill-input" data-res-idx="${idx}" value="${escapeAttr(m.result)}" />
-            </div>
-            <label class="field-label">Market Timing</label>
-            <input type="text" class="small-input" data-time-idx="${idx}" value="${escapeAttr(m.time)}" />
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function saveAllChanges() {
-      const current = getCurrentData();
-      const updatedMarkets = current.markets.map((m, idx) => {
-        const timeEl = document.querySelector(`[data-time-idx="${idx}"]`);
-        const resEl = document.querySelector(`[data-res-idx="${idx}"]`);
-        return {
-          name: m.name,
-          time: timeEl ? timeEl.value.trim() : m.time,
-          result: resEl ? resEl.value.trim() : m.result
-        };
-      });
-
-      const nextData = {
-        ...current,
-        luckyNumber: document.getElementById("luckyInput").value.trim() || current.luckyNumber,
-        finalAnk: document.getElementById("finalAnkInput").value.trim() || current.finalAnk,
-        jackpotResult: document.getElementById("jackpotInput").value.trim() || current.jackpotResult,
-        jackpotTime: document.getElementById("jackpotTimeInput").value.trim() || current.jackpotTime,
-        updatedAt: new Date().toLocaleString(),
-        markets: updatedMarkets
-      };
-
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
-      const msg = document.getElementById("saveMsg");
-      msg.textContent = "Results save ho gaye! Ab index.html refresh karke check karein.";
-      msg.className = "msg ok";
-    }
-
-    function changeOwnerPin() {
-      const newPin = document.getElementById("newPinInput").value.trim();
-      const msg = document.getElementById("pinMsg");
-      if (newPin.length < 4) {
-        msg.textContent = "PIN kam se kam 4 characters ka rakhein.";
-        msg.className = "msg err";
-        return;
-      }
-      localStorage.setItem(PIN_KEY, newPin);
-      document.getElementById("newPinInput").value = "";
-      msg.textContent = "Naya Owner PIN save ho gaya.";
-      msg.className = "msg ok";
-    }
-
-    function escapeAttr(val) {
-      return String(val ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-  </script>
-</body>
-</html>
+        if (entered === savedPin) {
