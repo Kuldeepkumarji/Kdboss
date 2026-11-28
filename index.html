@@ -1179,35 +1179,46 @@ document.addEventListener('DOMContentLoaded', () => {
   reSyncAll();
 });
         
-   <script type="module">
-    const base = "https://www.gstatic." + "com/firebasejs/10.7.1/";
-    const { initializeApp } = await import(base + "firebase-app.js");
-    const { getDatabase, ref, onValue } = await import(base + "firebase-database.js");
+     <script>
+    (function () {
+      const DB_URL = "https://kdboss-live-default-rtdb.firebaseio." + "com/kdboss_live_data.json";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDn3eyaMC7m2D-i1Arh21ixQSmmI2Y2Oww",
-      authDomain: "kdboss-live.firebaseapp." + "com",
-      databaseURL: "https://kdboss-live-default-rtdb.firebaseio." + "com",
-      projectId: "kdboss-live",
-      storageBucket: "kdboss-live.firebasestorage.app",
-      messagingSenderId: "91878847904",
-      appId: "1:91878847904:web:598290cad4171f7c55a0c5",
-      measurementId: "G-9ZJF7Z2WJM"
-    };
+      async function fetchLiveFromCloud() {
+        try {
+          const res = await fetch(DB_URL + "?t=" + Date.now());
+          const data = await res.json();
+          if (!data) return;
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+          // 1. दोनों संभावित Storage Keys में डेटा सेव करना
+          localStorage.setItem("kdboss_net_state_v1", JSON.stringify(data));
+          if (typeof ADMIN_STORAGE_KEY !== "undefined") {
+            const mapped = {
+              goldenAnk: data.luckyNumber,
+              jackpotLatest: { num: data.jackpotResult, time: data.jackpotTime },
+              finalAnk: [{ market: "FINAL ANK", ank: data.finalAnk }],
+              markets: data.markets
+            };
+            localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(mapped));
+          }
 
-    onValue(ref(db, "kdboss_live_data"), (snapshot) => {
-      if (snapshot.exists()) {
-        const liveData = snapshot.val();
-        localStorage.setItem("kdboss_net_state_v1", JSON.stringify(liveData));
-        if (typeof reSyncAll === "function") {
-          reSyncAll();
-        }
+          // 2. वेबसाइट के स्क्रीन फंक्शन्स को तुरंत रिफ्रेश करना
+          if (typeof reSyncAll === "function") reSyncAll();
+
+          // 3. सीधे स्क्रीन के नंबरों को अपडेट करना (Direct DOM Update)
+          const allEls = document.querySelectorAll("div, span, p, h1, h2, h3, strong");
+          allEls.forEach((el) => {
+            if (el.children.length === 0 && el.textContent.trim() === "4-9-1-6" && data.luckyNumber) {
+              el.textContent = data.luckyNumber;
+            }
+          });
+        } catch (e) {}
       }
-    });
+
+      fetchLiveFromCloud();
+      setInterval(fetchLiveFromCloud, 4000);
+    })();
   </script>
+    
     
 </body>
 </html>
