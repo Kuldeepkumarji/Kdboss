@@ -1179,6 +1179,35 @@ document.addEventListener('DOMContentLoaded', () => {
   reSyncAll();
 });
         
-    </script>
+   <script type="module">
+    const base = "https://www.gstatic." + "com/firebasejs/10.7.1/";
+    const { initializeApp } = await import(base + "firebase-app.js");
+    const { getDatabase, ref, onValue } = await import(base + "firebase-database.js");
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDn3eyaMC7m2D-i1Arh21ixQSmmI2Y2Oww",
+      authDomain: "kdboss-live.firebaseapp." + "com",
+      databaseURL: "https://kdboss-live-default-rtdb.firebaseio." + "com",
+      projectId: "kdboss-live",
+      storageBucket: "kdboss-live.firebasestorage.app",
+      messagingSenderId: "91878847904",
+      appId: "1:91878847904:web:598290cad4171f7c55a0c5",
+      measurementId: "G-9ZJF7Z2WJM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    onValue(ref(db, "kdboss_live_data"), (snapshot) => {
+      if (snapshot.exists()) {
+        const liveData = snapshot.val();
+        localStorage.setItem("kdboss_net_state_v1", JSON.stringify(liveData));
+        if (typeof reSyncAll === "function") {
+          reSyncAll();
+        }
+      }
+    });
+  </script>
+    
 </body>
 </html>
