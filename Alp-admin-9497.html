@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDBOSS.NET — Private Admin Console</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --card: #171d28;
+      --input: #10151e;
+      --gold: #e5c158;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .market-editor {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: rgba(16, 21, 30, 0.65);
+    }
+
+    .market-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      margin-top: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #11151c;
+    }
+
+    .btn-dark {
+      background: #252f40;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="lockScreen" class="card">
+      <h1>KDBOSS.NET Admin Lock</h1>
+      <p class="sub">Enter your owner PIN to open result controls.</p>
+      <label for="pinInput">Owner PIN</label>
+      <input type="password" id="pinInput" placeholder="Enter PIN (default: 1234)" />
+      <button class="btn btn-gold" onclick="unlockPanel()">Unlock Console</button>
+      <div id="lockMsg" class="msg"></div>
+    </div>
+
+    <div id="panelScreen" class="hidden">
+      <div class="card">
+        <h1>Top Board &amp; Lucky Numbers</h1>
+        <p class="sub">Update values shown on KDBOSS.NET</p>
+
+        <div class="row-2">
+          <div>
+            <label for="luckyInput">Today Lucky Number</label>
+            <input type="text" id="luckyInput" />
+          </div>
+          <div>
+            <label for="finalAnkInput">Final Ank</label>
+            <input type="text" id="finalAnkInput" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="jackpotInput">Kalyan Jackpot Live</label>
+            <input type="text" id="jackpotInput" />
+          </div>
+          <div>
+            <label for="jackpotTimeInput">Jackpot Status / Time</label>
+            <input type="text" id="jackpotTimeInput" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h1>Markets Result Update</h1>
+        <p class="sub">Edit market timing or result (e.g. 236 - 19 - 379)</p>
+        <div id="marketsEditor"></div>
+        <button class="btn btn-gold" onclick="saveAllChanges()">Save All Results</button>
+        <div id="saveMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h1>Change Owner PIN</h1>
+        <label for="newPinInput">New PIN (min 4 characters)</label>
+        <input type="password" id="newPinInput" placeholder="Enter new PIN" />
+        <button class="btn btn-dark" onclick="changeOwnerPin()">Update PIN</button>
+        <button class="btn btn-dark" onclick="lockPanel()">Lock Console</button>
+        <div id="pinMsg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "kdboss_net_state_v1";
+    const PIN_KEY = "kdboss_net_admin_pin_v1";
+
+    const DEFAULT_DATA = {
+      luckyNumber: "3 - 8 - 1 - 6",
+      jackpotResult: "148 - 39 - 469",
+      jackpotTime: "Live Board",
+      finalAnk: "4",
+      updatedAt: "Live",
+      markets: [
+        { name: "KALYAN", time: "04:15 PM - 06:15 PM", result: "236 - 19 - 379" },
+        { name: "MAIN BAZAR", time: "09:30 PM - 11:45 PM", result: "157 - 34 - 257" },
+        { name: "MILAN DAY", time: "03:00 PM - 05:00 PM", result: "458 - 72 - 156" },
+        { name: "MILAN NIGHT", time: "09:00 PM - 11:00 PM", result: "128 - 18 - 369" },
+        { name: "RAJDHANI NIGHT", time: "09:35 PM - 11:55 PM", result: "348 - 56 - 268" },
+        { name: "SRIDEVI", time: "11:35 AM - 12:35 PM", result: "124 - 78 - 279" }
+      ]
+    };
+
+    function getSavedPin() {
+      return localStorage.getItem(PIN_KEY) || "1234";
+    }
+
+    function unlockPanel() {
+      const entered = document.getElementById("pinInput").value.trim();
+      const msg = document.getElementById("lockMsg");
+      if (entered === getSavedPin()) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("panelScreen").classList.remove("hidden");
+        msg.textContent = "";
+        populateForm();
+      } else {
+        msg.textContent = "Galat PIN hai.";
+        msg.className = "msg err";
+      }
+    }
+
+    function lockPanel() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("panelScreen").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    function getCurrentData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_DATA;
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_DATA,
+          ...parsed,
+          markets: Array.isArray(parsed.markets) && parsed.markets.length ? parsed.markets : DEFAULT_DATA.markets
+        };
+      } catch (e) {
+        return DEFAULT_DATA;
+      }
+    }
+
+    function populateForm() {
+      const data = getCurrentData();
+      document.getElementById("luckyInput").value = data.luckyNumber;
+      document.getElementById("finalAnkInput").value = data.finalAnk;
+      document.getElementById("jackpotInput").value = data.jackpotResult;
+      document.getElementById("jackpotTimeInput").value = data.jackpotTime;
+
+      const editor = document.getElementById("marketsEditor");
+      editor.innerHTML = data.markets
+        .map(
+          (m, idx) => `
+          <div class="market-editor">
+            <div class="market-title">${escapeAttr(m.name)}</div>
+            <div class="row-2">
+              <div>
+                <label>Timing</label>
+                <input type="text" data-time-idx="${idx}" value="${escapeAttr(m.time)}" />
+              </div>
+              <div>
+                <label>Result</label>
+                <input type="text" data-res-idx="${idx}" value="${escapeAttr(m.result)}" />
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function saveAllChanges() {
+      const current = getCurrentData();
+      const updatedMarkets = current.markets.map((m, idx) => {
+        const timeEl = document.querySelector(`[data-time-idx="${idx}"]`);
+        const resEl = document.querySelector(`[data-res-idx="${idx}"]`);
+        return {
+          name: m.name,
+          time: timeEl ? timeEl.value.trim() : m.time,
+          result: resEl ? resEl.value.trim() : m.result
+        };
+      });
+
+      const nextData = {
+        ...current,
+        luckyNumber: document.getElementById("luckyInput").value.trim() || current.luckyNumber,
+        finalAnk: document.getElementById("finalAnkInput").value.trim() || current.finalAnk,
+        jackpotResult: document.getElementById("jackpotInput").value.trim() || current.jackpotResult,
+        jackpotTime: document.getElementById("jackpotTimeInput").value.trim() || current.jackpotTime,
+        updatedAt: new Date().toLocaleString(),
+        markets: updatedMarkets
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
+      const msg = document.getElementById("saveMsg");
+      msg.textContent = "Results save ho gaye! Ab index.html refresh karke check karein.";
+      msg.className = "msg ok";
+    }
+
+    function changeOwnerPin() {
+      const newPin = document.getElementById("newPinInput").value.trim();
+      const msg = document.getElementById("pinMsg");
+      if (newPin.length < 4) {
+        msg.textContent = "PIN kam se kam 4 characters ka rakhein.";
+        msg.className = "msg err";
+        return;
+      }
+      localStorage.setItem(PIN_KEY, newPin);
+      document.getElementById("newPinInput").value = "";
+      msg.textContent = "Naya Owner PIN save ho gaya.";
+      msg.className = "msg ok";
+    }
+
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+  </script>
+</body>
+</html>
