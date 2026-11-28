@@ -1171,13 +1171,35 @@ window.addEventListener('pageshow', () => {
   reSyncAll();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (typeof updateClock === 'function') {
-    updateClock();
-    setInterval(updateClock, 1000);
-  }
-  reSyncAll();
-});
+  </script>
+
+  <script>
+    (function () {
+      const DB_URL = "https://kdboss-live-default-rtdb.firebaseio." + "com/kdboss_live_data.json";
+
+      async function fetchLiveFromCloud() {
+        try {
+          const res = await fetch(DB_URL + "?t=" + Date.now());
+          const data = await res.json();
+          if (!data || typeof data !== "object") return;
+
+          // Admin Console ka exact data seedha save karna
+          localStorage.setItem("kdboss_net_state_v1", JSON.stringify(data));
+
+          // Website ke sabhi boxes aur markets ko turant refresh karna
+          if (typeof reSyncAll === "function") {
+            reSyncAll();
+          }
+        } catch (e) {}
+      }
+
+      fetchLiveFromCloud();
+      setInterval(fetchLiveFromCloud, 3000);
+    })();
+  </script>
+</body>
+</html>
+
         
      <script>
     (function () {
