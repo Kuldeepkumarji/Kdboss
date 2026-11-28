@@ -1048,18 +1048,137 @@
             }
         }
 
-        // Initial Boot
-        document.addEventListener('DOMContentLoaded', () => {
-            updateClock();
-            setInterval(updateClock, 1000);
-            syncHeaderSummary();
-            renderJackpotStrip();
-            renderLiveResultCards();
-            renderAllMarketsGrid();
-            renderGuessingCards();
-            renderScheduleTables();
-            renderChartDirectories();
-        });
+        // Initial Boot & Admin Sync
+const ADMIN_STORAGE_KEY = 'kdboss_net_state_v1';
+
+function mergeAdminOverrides(baseState) {
+  try {
+    const rawAdmin = localStorage.getItem(ADMIN_STORAGE_KEY);
+    if (!rawAdmin) return baseState;
+
+    const admin = JSON.parse(rawAdmin);
+    if (!admin || typeof admin !== 'object') return baseState;
+
+    const next = {
+      ...baseState,
+      jackpotLatest: { ...(baseState.jackpotLatest || {}) },
+      markets: Array.isArray(baseState.markets) ? baseState.markets.map((m) => ({ ...m })) : []
+    };
+
+    if (admin.luckyNumber) {
+      next.goldenAnk = String(admin.luckyNumber);
+    }
+
+    if (admin.finalAnk) {
+      const ankVal = String(admin.finalAnk);
+      next.finalAnk = [
+        { market: 'KALYAN NIGHT', ank: ankVal },
+        { market: 'BOMBAY DAY', ank: ankVal },
+        { market: 'MAIN BAZAR', ank: ankVal }
+      ];
+    }
+
+    if (admin.jackpotResult) {
+      next.jackpotLatest.num = String(admin.jackpotResult);
+    }
+
+    if (admin.jackpotTime) {
+      next.jackpotLatest.time = String(admin.jackpotTime);
+    }
+
+    if (Array.isArray(admin.markets) && next.markets.length > 0) {
+      next.markets = next.markets.map((m) => {
+        const match = admin.markets.find(
+          (item) =>
+            item &&
+            item.name &&
+            m &&
+            m.name &&
+            String(item.name).trim().toUpperCase() === String(m.name).trim().toUpperCase()
+        );
+        if (!match) return m;
+        return {
+          ...m,
+          result: match.result !== undefined && match.result !== '' ? String(match.result) : m.result,
+          time: match.time !== undefined && match.time !== '' ? String(match.time) : m.time
+        };
+      });
+    }
+
+    return next;
+  } catch (err) {
+    return baseState;
+  }
+}
+
+if (typeof loadState === 'function') {
+  const _origLoadState = loadState;
+  loadState = function () {
+    return mergeAdminOverrides(_origLoadState());
+  };
+}
+
+function syncAdminDomDirect() {
+  if (typeof state === 'undefined' || !state) return;
+
+  const goldenEl = document.getElementById('display-golden-ank');
+  if (goldenEl && state.goldenAnk) {
+    goldenEl.textContent = state.goldenAnk;
+  }
+
+  const finalEl = document.getElementById('display-final-ank');
+  if (finalEl && Array.isArray(state.finalAnk) && state.finalAnk.length) {
+    finalEl.innerHTML = state.finalAnk
+      .map(
+        (item) =>
+          `<div>${String(item.market || '')} - <span class="text-[#FDE68A] font-extrabold">${String(item.ank || '')}</span></div>`
+      )
+      .join('');
+  }
+
+  const jpNumEl = document.getElementById('jackpot-latest-num');
+  if (jpNumEl && state.jackpotLatest && state.jackpotLatest.num) {
+    jpNumEl.textContent = state.jackpotLatest.num;
+  }
+
+  const jpTimeEl = document.getElementById('jackpot-latest-time');
+  if (jpTimeEl && state.jackpotLatest && state.jackpotLatest.time) {
+    jpTimeEl.textContent = state.jackpotLatest.time;
+  }
+}
+
+function reSyncAll() {
+  if (typeof loadState === 'function') {
+    state = loadState();
+  }
+  syncAdminDomDirect();
+  if (typeof syncHeaderSummary === 'function') syncHeaderSummary();
+  if (typeof renderJackpotStrip === 'function') renderJackpotStrip();
+  if (typeof renderLiveResultCards === 'function') renderLiveResultCards();
+  if (typeof renderAllMarketsGrid === 'function') renderAllMarketsGrid();
+  if (typeof renderGuessingCards === 'function') renderGuessingCards();
+  if (typeof renderScheduleTables === 'function') renderScheduleTables();
+  if (typeof renderChartDirectories === 'function') renderChartDirectories();
+}
+
+window.addEventListener('storage', (e) => {
+  if (e.key === ADMIN_STORAGE_KEY || (typeof STORAGE_KEY !== 'undefined' && e.key === STORAGE_KEY)) {
+    reSyncAll();
+  }
+});
+
+window.addEventListener('pageshow', () => {
+  reSyncAll();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof updateClock === 'function') {
+    updateClock();
+    setInterval(updateClock, 1000);
+  }
+  reSyncAll();
+});
+        
     </script>
 </body>
 </html>
