@@ -1,4 +1,298 @@
-      { name: "PADMAVATI", time: "11:40 AM - 12:40 PM", result: "130 - 42 - 124" },
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDBOSS.NET — Owner Admin Console</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-inner: #0d121d;
+      --gold: #eab308;
+      --gold-soft: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(234, 179, 8, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px;
+      line-height: 1.4;
+    }
+
+    .wrap { max-width: 680px; margin: 0 auto; }
+
+    .hero-card {
+      background: linear-gradient(180deg, #161e2e 0%, #101622 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+    .hero-title { font-size: 20px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+    .hero-sub { font-size: 13px; font-weight: 600; color: var(--gold-soft); }
+
+    .admin-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #111827;
+      background: var(--gold);
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .board-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .board-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+
+    .board-input {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      display: block;
+      background: var(--card-inner);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .board-input:focus, .small-input:focus, .search-box:focus {
+      outline: none;
+      border-color: var(--gold-soft);
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2);
+    }
+
+    .sub-input { margin-top: 8px; max-width: 240px; font-size: 13px; font-weight: 600; color: var(--muted); padding: 6px 10px; }
+    .board-foot { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 18px 2px 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .market-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .market-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .market-name { font-size: 15px; font-weight: 800; color: #ffffff; letter-spacing: 0.4px; }
+
+    .pill-input {
+      background: #1b2232;
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      width: 175px;
+    }
+
+    .small-input {
+      width: 100%;
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .field-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-gold { background: linear-gradient(180deg, #facc15 0%, #eab308 100%); color: #0b0f17; }
+    .btn-dark { background: #1a2234; color: var(--text); border: 1px solid var(--border-subtle); }
+
+    .sticky-save {
+      position: sticky;
+      bottom: 10px;
+      z-index: 99;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.65);
+    }
+
+    .msg { margin-top: 10px; font-size: 13px; font-weight: 700; text-align: center; }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+    .hidden { display: none; }
+
+    .lock-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .lock-input {
+      width: 100%;
+      max-width: 280px;
+      margin: 12px auto 4px;
+      display: block;
+      background: var(--card-inner);
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="brand-tag">KDBOSS.NET</div>
+      <div class="hero-title">Welcome to Kdboss international !!</div>
+      <div class="hero-sub">Satta Matka Fast Result</div>
+      <div class="admin-badge">UNIQUE MARKETS OWNER CONSOLE</div>
+    </div>
+
+    <div id="lockScreen" class="lock-box">
+      <div class="board-label">OWNER SECURITY LOCK</div>
+      <p style="font-size:13px; color:var(--muted);">Apna Owner PIN daal kar result board kholein.</p>
+      <input type="password" id="pinInput" class="lock-input" placeholder="••••" />
+      <button type="button" class="btn btn-gold" onclick="unlockPanel()">Unlock Console</button>
+      <div id="lockMsg" class="msg"></div>
+    </div>
+
+    <div id="panelScreen" class="hidden">
+      <div class="board-card">
+        <div class="board-label">TODAY LUCKY NUMBER</div>
+        <input type="text" id="luckyInput" class="board-input" />
+        <div class="board-foot">Daily Fast Update</div>
+      </div>
+
+      <div class="board-card">
+        <div class="board-label">KALYAN JACKPOT LIVE</div>
+        <input type="text" id="jackpotInput" class="board-input" />
+        <input type="text" id="jackpotTimeInput" class="board-input sub-input" placeholder="Live Board" />
+      </div>
+
+      <div class="board-card">
+        <div class="board-label">FINAL ANK</div>
+        <input type="text" id="finalAnkInput" class="board-input" />
+        <div class="board-foot">Updated Chart</div>
+      </div>
+
+      <div class="section-head">
+        <span>All Live Matka Markets</span>
+        <span id="marketCount" style="font-size:12px; color:var(--gold);"></span>
+      </div>
+
+      <input type="text" id="searchMarket" class="search-box" placeholder="🔍 Game ka naam search karein..." oninput="filterMarkets()" />
+
+      <div id="marketsEditor"></div>
+
+      <button type="button" class="btn btn-gold sticky-save" id="saveBtn" onclick="saveAllChanges()">Save & Publish All Live</button>
+      <div id="saveMsg" class="msg"></div>
+
+      <div class="section-head">Owner PIN Security</div>
+      <div class="market-card">
+        <label class="field-label" for="newPinInput">New Owner PIN (min 4 characters)</label>
+        <input type="password" id="newPinInput" class="small-input" placeholder="Enter new PIN" />
+        <button type="button" class="btn btn-dark" onclick="changeOwnerPin()">Update PIN</button>
+        <button type="button" class="btn btn-dark" onclick="lockPanel()">Lock Console</button>
+        <div id="pinMsg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_BASE = "https://kdboss-live-default-rtdb.firebaseio." + "com";
+    const DATA_URL = DB_BASE + "/kdboss_live_data.json";
+    const PIN_URL = DB_BASE + "/kdboss_admin_pin.json";
+
+    const RAW_MARKETS = [
+      { name: "KALYAN", time: "03:45 PM - 05:45 PM", result: "133 - 71 - 579" },
+      { name: "MAIN BAZAR", time: "10:00 PM - 12:10 AM", result: "120 - 38 - 134" },
+      { name: "MILAN DAY", time: "03:05 PM - 05:05 PM", result: "449 - 73 - 229" },
+      { name: "MILAN NIGHT", time: "09:05 PM - 11:05 PM", result: "113 - 53 - 157" },
+      { name: "RAJDHANI NIGHT", time: "09:35 PM - 11:45 PM", result: "158 - 46 - 259" },
+      { name: "SRIDEVI", time: "11:35 AM - 12:35 PM", result: "880 - 68 - 369" },
+      { name: "KALYAN NIGHT", time: "09:40 PM - 11:40 PM", result: "178 - 69 - 144" },
+      { name: "KALYAN MORNING", time: "11:59 AM - 12:59 PM", result: "237 - 28 - 567" },
+      { name: "MILAN MORNING", time: "10:30 AM - 11:30 AM", result: "177 - 52 - 255" },
+      { name: "TIME BAZAR", time: "01:05 PM - 02:05 PM", result: "677 - 00 - 145" },
+      { name: "SRIDEVI NIGHT", time: "07:15 PM - 08:15 PM", result: "158 - 45 - 140" },
+      { name: "RAJDHANI DAY", time: "03:15 PM - 05:15 PM", result: "337 - 31 - 146" },
+      { name: "RATAN KHATRI", time: "09:40 PM - 11:40 PM", result: "345 - 24 - 590" },
+      { name: "PUNA BAZAR", time: "01:30 PM - 03:30 PM", result: "100 - 10 - 244" },
+      { name: "PUNA NIGHT [ main ]", time: "11:00 PM - 01:50 AM", result: "459 - 80 - 244" },
+      { name: "MAIN BAZAR MORNING", time: "11:15 AM - 12:15 PM", result: "679 - 24 - 455" },
+
+{ name: "PADMAVATI", time: "11:40 AM - 12:40 PM", result: "130 - 42 - 124" },
       { name: "PADMAVATHI", time: "11:40 AM - 12:40 PM", result: "590 - 43 - 148" },
       { name: "PADMAVATHI NIGHT", time: "07:45 PM - 08:45 PM", result: "124 - 7" },
       { name: "KARNATAKA DAY", time: "10:00 AM - 11:00 AM", result: "223 - 77 - 278" },
