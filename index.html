@@ -1,124 +1,318 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apna Naam Daalein</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>KDBOSS.NET — Satta Matka Fast Result</title>
   <style>
+    :root {
+      --bg: #0f131a;
+      --card: #171d28;
+      --card-2: #1e2635;
+      --gold: #e5c158;
+      --gold-soft: rgba(229, 193, 88, 0.16);
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --border: rgba(255, 255, 255, 0.08);
+      --live: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: #111;
-      color: #fff;
-      font-family: sans-serif;
-      padding: 24px;
-      max-width: 420px;
-      margin: auto;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 36px;
     }
-    .data-card {
-      background: #1b1f29;
-      border: 1px solid #333c4f;
-      border-radius: 10px;
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
       padding: 14px;
-      margin-bottom: 18px;
     }
-    .data-label {
+
+    .top-banner {
+      background: linear-gradient(135deg, #1b2230, #12161f);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 1.5px;
       font-size: 13px;
-      color: #aaa;
+      text-transform: uppercase;
       margin-bottom: 6px;
     }
-    #savedDataBox {
+
+    .welcome-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .welcome-sub {
+      color: var(--gold);
+      font-size: 14px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .box-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+
+    .box-value {
       font-size: 20px;
-      font-weight: bold;
-      color: #2ecc71;
-      word-break: break-word;
+      font-weight: 800;
+      color: var(--gold);
     }
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-top: 12px;
-      border-radius: 8px;
-      border: 1px solid #444;
-      background: #222;
-      color: #fff;
+
+    .box-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-title {
       font-size: 16px;
-      box-sizing: border-box;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 18px 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--gold);
     }
-    button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 14px;
-      border-radius: 8px;
-      border: none;
-      background: #2ecc71;
-      color: #000;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
+
+    .market-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
     }
-    #msg {
-      margin-top: 16px;
+
+    .market-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .market-name {
       font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .market-time {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .market-result {
+      background: var(--gold-soft);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .chart-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .status-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--live);
+      margin-right: 5px;
     }
   </style>
 </head>
 <body>
-  <div class="data-card">
-    <div class="data-label">Database se aaya hua data (Kdboss):</div>
-    <div id="savedDataBox">Load ho raha hai...</div>
+  <div class="container">
+    <header class="top-banner">
+      <div class="brand-tag">KDBOSS.NET</div>
+      <div class="welcome-title">Welcome to Kdboss international !!</div>
+      <div class="welcome-sub">Satta Matka Fast Result</div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="box">
+        <div class="box-label">Today Lucky Number</div>
+        <div class="box-value" id="luckyNumber">3 - 8 - 1 - 6</div>
+        <div class="box-sub">Daily Fast Update</div>
+      </div>
+      <div class="box">
+        <div class="box-label">Kalyan Jackpot Live</div>
+        <div class="box-value" id="jackpotResult">148 - 39 - 469</div>
+        <div class="box-sub" id="jackpotTime">Live Board</div>
+      </div>
+      <div class="box">
+        <div class="box-label">Final Ank</div>
+        <div class="box-value" id="finalAnk">4</div>
+        <div class="box-sub">Updated Chart</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Live Matka Result Board</h2>
+    <section class="market-list" id="marketList"></section>
+
+    <h2 class="section-title">Jodi &amp; Panel Charts</h2>
+    <section class="chart-grid" id="chartList"></section>
+
+    <p class="status-note">
+      <span class="live-dot"></span>
+      <span id="lastUpdatedText">KDBOSS.NET — Fast Result Board</span>
+    </p>
   </div>
 
-  <h2>Apna Naam Daalein</h2>
-  <input id="nameInput" type="text" placeholder="Yahan likhein..." />
-  <button id="saveBtn" onclick="saveName()">Save Karein</button>
-  <div id="msg"></div>
-
   <script>
-    const SUPABASE_URL = "https://oaxwadimncriocvemmcu.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Ek3y95idk_iss1fzMRF2CQ_-5lkrAaU";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const STORAGE_KEY = "kdboss_net_state_v1";
 
-    async function loadSavedData() {
-      const box = document.getElementById("savedDataBox");
-      const { data, error } = await db
-        .from("Game")
-        .select("id, Kdboss")
-        .order("id", { ascending: false })
-        .limit(1);
+    const DEFAULT_DATA = {
+      luckyNumber: "3 - 8 - 1 - 6",
+      jackpotResult: "148 - 39 - 469",
+      jackpotTime: "Live Board",
+      finalAnk: "4",
+      updatedAt: "Live",
+      markets: [
+        { name: "KALYAN", time: "04:15 PM - 06:15 PM", result: "236 - 19 - 379" },
+        { name: "MAIN BAZAR", time: "09:30 PM - 11:45 PM", result: "157 - 34 - 257" },
+        { name: "MILAN DAY", time: "03:00 PM - 05:00 PM", result: "458 - 72 - 156" },
+        { name: "MILAN NIGHT", time: "09:00 PM - 11:00 PM", result: "128 - 18 - 369" },
+        { name: "RAJDHANI NIGHT", time: "09:35 PM - 11:55 PM", result: "348 - 56 - 268" },
+        { name: "SRIDEVI", time: "11:35 AM - 12:35 PM", result: "124 - 78 - 279" }
+      ],
+      charts: [
+        "Kalyan Jodi Chart",
+        "Kalyan Panel Chart",
+        "Main Bazar Jodi Chart",
+        "Main Bazar Panel Chart",
+        "Milan Day Jodi Chart",
+        "Milan Night Panel Chart"
+      ]
+    };
 
-      if (error) {
-        box.textContent = "Error: " + error.message;
-        return;
-      }
-
-      if (data && data.length > 0) {
-        box.textContent = data[0].Kdboss || "(Khali)";
-      } else {
-        box.textContent = "Koi data nahi mila";
-      }
-    }
-
-    async function saveName() {
-      const val = document.getElementById("nameInput").value.trim();
-      const msg = document.getElementById("msg");
-
-      if (!val) {
-        msg.textContent = "Pehle koi naam likhein.";
-        return;
-      }
-
-      msg.textContent = "Save ho raha hai...";
-      const { error } = await db.from("Game").insert([{ Kdboss: val }]);
-
-      if (error) {
-        msg.textContent = "Error: " + error.message;
-      } else {
-        msg.textContent = "Data successfully save ho gaya!";
-        document.getElementById("nameInput").value = "";
-        await loadSavedData();
+    function loadSiteData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_DATA;
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_DATA,
+          ...parsed,
+          markets: Array.isArray(parsed.markets) && parsed.markets.length ? parsed.markets : DEFAULT_DATA.markets,
+          charts: Array.isArray(parsed.charts) && parsed.charts.length ? parsed.charts : DEFAULT_DATA.charts
+        };
+      } catch (e) {
+        return DEFAULT_DATA;
       }
     }
 
-    loadSavedData();
+    function renderSite() {
+      const data = loadSiteData();
+
+      document.getElementById("luckyNumber").textContent = data.luckyNumber;
+      document.getElementById("jackpotResult").textContent = data.jackpotResult;
+      document.getElementById("jackpotTime").textContent = data.jackpotTime;
+      document.getElementById("finalAnk").textContent = data.finalAnk;
+      document.getElementById("lastUpdatedText").textContent =
+        "KDBOSS.NET — Last Updated: " + (data.updatedAt || "Live");
+
+      const marketContainer = document.getElementById("marketList");
+      marketContainer.innerHTML = data.markets
+        .map(
+          (m) => `
+          <div class="market-card">
+            <div>
+              <div class="market-name">${escapeHtml(m.name)}</div>
+              <div class="market-time">${escapeHtml(m.time)}</div>
+            </div>
+            <div class="market-result">${escapeHtml(m.result)}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      const chartContainer = document.getElementById("chartList");
+      chartContainer.innerHTML = data.charts
+        .map((c) => `<div class="chart-item">${escapeHtml(c)}</div>`)
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderSite();
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) renderSite();
+    });
   </script>
 </body>
 </html>
