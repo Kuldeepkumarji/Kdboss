@@ -769,9 +769,52 @@
             'Madhuri Night Chart', 'Madhur Morning Chart', 'Madhur Day Chart', 'Madhur Night Chart',
             'Rajdhani Night Chart'
         ];
+        const ADMIN_STORAGE_KEY = 'kdboss_net_state_v1';
 
-        function createDefaultState() {
-            return {
+        function mergeAdminOverrides(baseState) {
+            try {
+                const rawAdmin = localStorage.getItem(ADMIN_STORAGE_KEY);
+                if (!rawAdmin) return baseState;
+                const admin = JSON.parse(rawAdmin);
+
+                if (admin.luckyNumber) {
+                    baseState.goldenAnk = admin.luckyNumber;
+                }
+                if (admin.finalAnk) {
+                    baseState.finalAnk = [
+                        { market: 'TODAY FINAL ANK', ank: String(admin.finalAnk) },
+                        { market: 'KALYAN NIGHT', ank: '6' },
+                        { market: 'MAIN BAZAR', ank: '4' }
+                    ];
+                }
+                if (admin.jackpotResult) {
+                    baseState.jackpotLatest.num = admin.jackpotResult;
+                }
+                if (admin.jackpotTime) {
+                    baseState.jackpotLatest.time = admin.jackpotTime;
+                }
+                if (Array.isArray(admin.markets)) {
+                    baseState.markets = baseState.markets.map((m) => {
+                        const match = admin.markets.find(
+                            (am) => am.name && am.name.trim().toUpperCase() === m.name.trim().toUpperCase()
+                        );
+                        return match
+                            ? {
+                                ...m,
+                                result: match.result || m.result,
+                                time: match.time || m.time
+                            }
+                            : m;
+                    });
+                }
+            } catch (e) {
+                console.error('Admin sync error:', e);
+            }
+            return baseState;
+        }
+
+        function loadState() {
+            let base = {
                 goldenAnk: '4-9-1-6',
                 finalAnk: [
                     { market: 'KALYAN NIGHT', ank: '6' },
@@ -788,18 +831,16 @@
                 ],
                 markets: DEFAULT_MARKETS.map((m) => ({ ...m }))
             };
-        }
-
-        function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return createDefaultState();
-                const parsed = JSON.parse(raw);
-                if (!parsed || !Array.isArray(parsed.markets)) return createDefaultState();
-                return { ...createDefaultState(), ...parsed };
-            } catch (e) {
-                return createDefaultState();
-            }
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.markets)) {
+                        base = { ...base, ...parsed };
+                    }
+                }
+            } catch (e) {}
+            return mergeAdminOverrides(base);
         }
 
         let state = loadState();
@@ -1048,14 +1089,25 @@
             }
         }
 
-        // Initial Boot
-        document.addEventListener('DOMContentLoaded', () => {
-            updateClock();
-            setInterval(updateClock, 1000);
+        function reSyncAll() {
+            state = loadState();
             syncHeaderSummary();
             renderJackpotStrip();
             renderLiveResultCards();
             renderAllMarketsGrid();
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === ADMIN_STORAGE_KEY || e.key === STORAGE_KEY) {
+                reSyncAll();
+            }
+        });
+
+        // Initial Boot
+        document.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            reSyncAll();
             renderGuessingCards();
             renderScheduleTables();
             renderChartDirectories();
