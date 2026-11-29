@@ -507,3 +507,138 @@
       }
     }
 
+    function lockPanel() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("panelScreen").classList.add("hidden");
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    async function loadLiveForm() {
+      try {
+        const res = await fetch(DATA_URL);
+        const parsed = await res.json();
+        if (parsed) {
+          const savedList = Array.isArray(parsed.markets) ? parsed.markets : [];
+          const mergedMarkets = DEFAULT_MARKETS.map((defM) => {
+            const found = savedList.find(
+              (s) => s && s.name && s.name.trim().toUpperCase() === defM.name.trim().toUpperCase()
+            );
+            return found ? { ...defM, ...found } : defM;
+          });
+          currentLiveData = {
+            ...DEFAULT_DATA,
+            ...parsed,
+            markets: mergedMarkets
+          };
+        }
+      } catch (e) {}
+
+      document.getElementById("luckyInput").value = currentLiveData.luckyNumber;
+      document.getElementById("finalAnkInput").value = currentLiveData.finalAnk;
+      document.getElementById("jackpotInput").value = currentLiveData.jackpotResult;
+      document.getElementById("jackpotTimeInput").value = currentLiveData.jackpotTime;
+      document.getElementById("marketCount").textContent = currentLiveData.markets.length + " Unique Games";
+
+      const editor = document.getElementById("marketsEditor");
+      editor.innerHTML = currentLiveData.markets
+        .map(
+          (m, idx) => `
+          <div class="market-card" data-market-name="${escapeAttr(m.name.toLowerCase())}">
+            <div class="market-top">
+              <div class="market-name">${escapeAttr(m.name)}</div>
+              <input type="text" class="pill-input" data-res-idx="${idx}" value="${escapeAttr(m.result)}" />
+            </div>
+            <label class="field-label">Market Timing</label>
+            <input type="text" class="small-input" data-time-idx="${idx}" value="${escapeAttr(m.time)}" />
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function filterMarkets() {
+      const q = document.getElementById("searchMarket").value.trim().toLowerCase();
+      document.querySelectorAll("#marketsEditor .market-card").forEach((card) => {
+        const name = card.getAttribute("data-market-name") || "";
+        card.style.display = name.includes(q) ? "" : "none";
+      });
+    }
+
+    async function saveAllChanges() {
+      const btn = document.getElementById("saveBtn");
+      const msg = document.getElementById("saveMsg");
+      btn.disabled = true;
+      btn.textContent = "Publishing Live...";
+
+      const updatedMarkets = currentLiveData.markets.map((m, idx) => {
+        const timeEl = document.querySelector(`[data-time-idx="${idx}"]`);
+        const resEl = document.querySelector(`[data-res-idx="${idx}"]`);
+        return {
+          name: m.name,
+          time: timeEl ? timeEl.value.trim() : m.time,
+          result: resEl ? resEl.value.trim() : m.result
+        };
+      });
+
+      const nextData = {
+        ...currentLiveData,
+        luckyNumber: document.getElementById("luckyInput").value.trim() || currentLiveData.luckyNumber,
+        finalAnk: document.getElementById("finalAnkInput").value.trim() || currentLiveData.finalAnk,
+        jackpotResult: document.getElementById("jackpotInput").value.trim() || currentLiveData.jackpotResult,
+        jackpotTime: document.getElementById("jackpotTimeInput").value.trim() || currentLiveData.jackpotTime,
+        updatedAt: new Date().toLocaleString(),
+        markets: updatedMarkets
+      };
+
+      try {
+        const res = await fetch(DATA_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(nextData)
+        });
+        if (!res.ok) throw new Error("Save failed");
+        currentLiveData = nextData;
+        msg.textContent = "Success! Sabhi " + updatedMarkets.length + " unique games live update ho gaye hain.";
+        msg.className = "msg ok";
+      } catch (err) {
+        msg.textContent = "Error: Save nahi ho paya. Firebase Rules check karein.";
+        msg.className = "msg err";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save & Publish All Live";
+      }
+    }
+
+    async function changeOwnerPin() {
+      const newPin = document.getElementById("newPinInput").value.trim();
+      const msg = document.getElementById("pinMsg");
+      if (newPin.length < 4) {
+        msg.textContent = "PIN kam se kam 4 characters ka rakhein.";
+        msg.className = "msg err";
+        return;
+      }
+      try {
+        await fetch(PIN_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newPin)
+        });
+        document.getElementById("newPinInput").value = "";
+        msg.textContent = "Naya Owner PIN cloud par save ho gaya.";
+        msg.className = "msg ok";
+      } catch (e) {
+        msg.textContent = "PIN update nahi ho paya.";
+        msg.className = "msg err";
+      }
+    }
+
+    function escapeAttr(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+  </script>
+</body>
+</html>
