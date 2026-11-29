@@ -522,7 +522,8 @@
        msg.className = "msg err";
      }
    } catch (err) {
-     msg.textContent = "Network error! Internet check karein.";
+     msg.textContent = "Error: " + (err && err.message ? err.message : err);
+     
      msg.className = "msg err";
    } finally {
      btn.disabled = false;
