@@ -1171,9 +1171,7 @@ window.addEventListener('pageshow', () => {
   reSyncAll();
 });
 
-  </script>
-
-  <script>
+    <script>
     (function () {
       const DB_URL = "https://kdboss-live-default-rtdb.firebaseio." + "com/kdboss_live_data.json";
 
@@ -1183,12 +1181,44 @@ window.addEventListener('pageshow', () => {
           const data = await res.json();
           if (!data || typeof data !== "object") return;
 
-          // Admin Console ka exact data seedha save karna
           localStorage.setItem("kdboss_net_state_v1", JSON.stringify(data));
-
-          // Website ke sabhi boxes aur markets ko turant refresh karna
           if (typeof reSyncAll === "function") {
             reSyncAll();
+          }
+
+          if (Array.isArray(data.markets)) {
+            const marketMap = {};
+            data.markets.forEach((m) => {
+              if (m && m.name && m.result) {
+                marketMap[String(m.name).trim().toUpperCase()] = String(m.result).trim();
+              }
+            });
+
+            const allElements = document.querySelectorAll("div, h2, h3, h4, span, p, strong");
+            allElements.forEach((el) => {
+              if (el.children.length === 0) {
+                const exactGameName = el.textContent.trim().toUpperCase();
+                if (marketMap[exactGameName]) {
+                  const box = (el.parentElement && el.parentElement.parentElement && el.parentElement.parentElement.querySelectorAll("div, span, p").length <= 10)
+                    ? el.parentElement.parentElement
+                    : el.parentElement;
+
+                  if (box) {
+                    const items = box.querySelectorAll("div, span, p, strong");
+                    items.forEach((item) => {
+                      const val = item.textContent.trim();
+                      if (
+                        item !== el &&
+                        item.children.length === 0 &&
+                        (/^\d{3}\s*-\s*\d/.test(val) || val === "Loading...")
+                      ) {
+                        item.textContent = marketMap[exactGameName];
+                      }
+                    });
+                  }
+                }
+              }
+            });
           }
         } catch (e) {}
       }
@@ -1197,5 +1227,6 @@ window.addEventListener('pageshow', () => {
       setInterval(fetchLiveFromCloud, 3000);
     })();
   </script>
+
 </body>
 </html>
