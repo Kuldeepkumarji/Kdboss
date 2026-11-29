@@ -1171,6 +1171,7 @@ function reSyncAll() {
   if (typeof renderGuessingCards === 'function') renderGuessingCards();
   if (typeof renderScheduleTables === 'function') renderScheduleTables();
   if (typeof renderChartDirectories === 'function') renderChartDirectories();
+    syncAdminDomDirect();
 }
 
 window.addEventListener('storage', (e) => {
