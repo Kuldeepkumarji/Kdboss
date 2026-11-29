@@ -1126,15 +1126,27 @@ function syncAdminDomDirect() {
     goldenEl.textContent = state.goldenAnk;
   }
 
-  const finalEl = document.getElementById('display-final-ank');
-  if (finalEl && Array.isArray(state.finalAnk) && state.finalAnk.length) {
-    finalEl.innerHTML = state.finalAnk
-      .map(
-        (item) =>
-          `<div>${String(item.market || '')} - <span class="text-[#FDE68A] font-extrabold">${String(item.ank || '')}</span></div>`
-      )
-      .join('');
+    const finalEl = document.getElementById('display-final-ank');
+  if (finalEl) {
+    const list = (Array.isArray(state.markets) && state.markets.length)
+      ? state.markets
+      : (Array.isArray(state.finalAnk) ? state.finalAnk : []);
+
+    const rows = list.map((item) => {
+      const name = String(item.name || item.market || '').trim().toUpperCase();
+      let ank = String(item.ank || '').trim();
+      if (!ank && item.result) {
+        const mid = String(item.result).split('-')[1];
+        ank = mid ? mid.trim().slice(-1) : '';
+      }
+      return ank ? `<div style="padding:2px 0;">${name} - <span class="text-[#FDE68A] font-extrabold">${ank}</span></div>` : '';
+    }).filter(Boolean).join('');
+
+    if (rows) {
+      finalEl.innerHTML = `<marquee direction="up" scrollamount="2" style="height:56px; text-align:center; line-height:1.4;">${rows}</marquee>`;
+    }
   }
+
 
   const jpNumEl = document.getElementById('jackpot-latest-num');
   if (jpNumEl && state.jackpotLatest && state.jackpotLatest.num) {
