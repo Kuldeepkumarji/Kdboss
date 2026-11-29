@@ -513,8 +513,11 @@
 
      if (data.idToken) {
        authToken = data.idToken;
-       document.getElementById("lockScreen").classList.add("hidden");
-       document.getElementById("panelScreen").classList.remove("hidden");
+       const ls = document.getElementById("lockScreen");
+if (ls) ls.style.display = "none";
+const ps = document.getElementById("panelScreen") || document.querySelector(".hidden");
+if (ps) { ps.classList.remove("hidden"); ps.style.display = "block"; }
+       
        msg.textContent = "";
        await loadLiveForm();
      } else {
