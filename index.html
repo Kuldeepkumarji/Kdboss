@@ -1240,6 +1240,112 @@ window.addEventListener('pageshow', () => {
       setInterval(fetchLiveFromCloud, 3000);
     })();
   </script>
+<script>
+  (function () {
+    const EXACT_IMAGE_HISTORY = [
+      { time: "11:15 AM", card: "10", suit: "♣", name: "CLUBS", color: "#111827", id: "#207" },
+      { time: "11:10 AM", card: "4", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#206" },
+      { time: "11:05 AM", card: "2", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#205" },
+      { time: "11:00 AM", card: "6", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#204" },
+      { time: "10:55 AM", card: "8", suit: "♠", name: "SPADES", color: "#111827", id: "#203" },
+      { time: "10:50 AM", card: "10", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#202" },
+      { time: "10:45 AM", card: "4", suit: "♠", name: "SPADES", color: "#111827", id: "#201" },
+      { time: "10:40 AM", card: "2", suit: "♣", name: "CLUBS", color: "#111827", id: "#200" },
+      { time: "10:35 AM", card: "8", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#199" },
+      { time: "10:30 AM", card: "1", suit: "♠", name: "SPADES", color: "#111827", id: "#198" },
+      { time: "10:25 AM", card: "4", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#197" },
+      { time: "10:20 AM", card: "1", suit: "♠", name: "SPADES", color: "#111827", id: "#196" },
+      { time: "10:15 AM", card: "JOKER", suit: "", name: "", color: "#581c87", id: "#195", isJoker: true },
+      { time: "10:10 AM", card: "2", suit: "♠", name: "SPADES", color: "#111827", id: "#194" },
+      { time: "10:05 AM", card: "2", suit: "♣", name: "CLUBS", color: "#111827", id: "#193" },
+      { time: "10:00 AM", card: "5", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#12" },
+      { time: "09:55 AM", card: "1", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#11" },
+      { time: "09:50 AM", card: "7", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#10" },
+      { time: "09:45 AM", card: "10", suit: "♠", name: "SPADES", color: "#111827", id: "#9" },
+      { time: "09:40 AM", card: "5", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#8" },
+      { time: "09:35 AM", card: "8", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#7" },
+      { time: "09:30 AM", card: "9", suit: "♣", name: "CLUBS", color: "#111827", id: "#6" },
+      { time: "09:25 AM", card: "1", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#5" },
+      { time: "09:20 AM", card: "2", suit: "♥", name: "HEARTS", color: "#dc2626", id: "#4" },
+      { time: "09:15 AM", card: "3", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#3" },
+      { time: "09:10 AM", card: "4", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#2" },
+      { time: "09:05 AM", card: "4", suit: "♦", name: "DIAMONDS", color: "#dc2626", id: "#1" }
+    ];
+
+    function applyCustomJackpotHistory() {
+      const allTextEls = Array.from(document.querySelectorAll("div, span, p"));
+      const recentHeader = allTextEls.find((el) => el.children.length === 0 && el.textContent.trim().toUpperCase() === "RECENT RESULTS");
+
+      if (recentHeader && recentHeader.parentElement) {
+        const row = recentHeader.parentElement;
+        const cards = Array.from(row.children).filter((c) => c !== recentHeader);
+        cards.slice(0, 4).forEach((box, i) => {
+          const item = EXACT_IMAGE_HISTORY[i];
+          if (!item) return;
+          box.innerHTML = `
+            <div style="font-size:10px; color:#94a3b8; font-weight:700;">${item.time}</div>
+            <div style="font-size:14px; font-weight:800; color:${item.suit === '♥' || item.suit === '♦' ? '#f87171' : '#facc15'}; margin-top:2px;">
+              ${item.card}${item.suit ? ' ' + item.suit : ''}
+            </div>
+          `;
+        });
+      }
+
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest("button, a, div");
+        if (!btn) return;
+        const txt = (btn.textContent || "").toUpperCase();
+        if (txt.includes("HISTORY") && txt.includes("FULL DAY")) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          showExactHistoryModal();
+        }
+      }, true);
+    }
+
+    function showExactHistoryModal() {
+      let modal = document.getElementById("custom-jackpot-modal");
+      if (modal) modal.remove();
+
+      const rowsHtml = EXACT_IMAGE_HISTORY.map((item) => {
+        const badge = item.isJoker
+          ? `<span style="background:#581c87; color:#fff; padding:4px 14px; border-radius:6px; font-weight:800; font-size:13px;">JOKER</span>`
+          : `<span style="font-size:18px; font-weight:900; color:#111827;">${item.card} <span style="color:${item.color};">${item.suit}</span> <span style="font-size:11px; font-weight:700; color:#374151; letter-spacing:0.5px;">${item.name}</span></span>`;
+
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#fde8d7; border:1px solid #f5cba7; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <span style="font-size:13px; font-weight:700; color:#4b5563; min-width:65px;">${item.time}</span>
+              ${badge}
+            </div>
+            <span style="font-size:12px; font-weight:700; color:#6b7280;">${item.id}</span>
+          </div>
+        `;
+      }).join("");
+
+      modal = document.createElement("div");
+      modal.id = "custom-jackpot-modal";
+      modal.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:99999; overflow-y:auto; padding:14px;";
+      modal.innerHTML = `
+        <div style="max-width:520px; margin:0 auto; background:#fff7ed; border-radius:14px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid #fed7aa;">
+            <div style="font-size:14px; font-weight:800; color:#9a3412;">Kalyan Jackpot • Complete Result History (27)</div>
+            <button onclick="document.getElementById('custom-jackpot-modal').remove()" style="background:#dc2626; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer;">Close ✕</button>
+          </div>
+          ${rowsHtml}
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", applyCustomJackpotHistory);
+    } else {
+      applyCustomJackpotHistory();
+    }
+    setTimeout(applyCustomJackpotHistory, 1500);
+  })();
+</script>
 
 </body>
 </html>
