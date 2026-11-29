@@ -220,12 +220,14 @@
     </div>
 
     <div id="lockScreen" class="lock-box">
-      <div class="board-label">OWNER SECURITY LOCK</div>
-      <p style="font-size:13px; color:var(--muted);">Apna Owner PIN daal kar result board kholein.</p>
-      <input type="password" id="pinInput" class="lock-input" placeholder="••••" />
-      <button type="button" class="btn btn-gold" onclick="unlockPanel()">Unlock Console</button>
-      <div id="lockMsg" class="msg"></div>
+   <div class="board-label">OWNER AUTHENTICATION LOGIN</div>
+   <p style="font-size:13px; color:var(--muted);">Apna Admin Email aur Password daal kar login karein.</p>
+   <input type="email" id="emailInput" class="lock-input" style="letter-spacing:normal; font-size:14px;" placeholder="owner@kdboss.com" />
+   <input type="password" id="passInput" class="lock-input" style="letter-spacing:normal; font-size:14px;" placeholder="Password" />
+   <button type="button" class="btn btn-gold" id="loginBtn" onclick="loginOwner()">Secure Login</button>
+   <div id="lockMsg" class="msg"></div>
     </div>
+    
 
     <div id="panelScreen" class="hidden">
       <div class="board-card">
@@ -481,37 +483,59 @@
 
     let currentLiveData = DEFAULT_DATA;
 
-    async function unlockPanel() {
-      const entered = document.getElementById("pinInput").value.trim();
-      const msg = document.getElementById("lockMsg");
-      msg.textContent = "Checking PIN...";
-      msg.className = "msg";
+     const API_KEY = "AIzaSyDn3eyaMC7m2D-i1Arh21ixQSmmI2Y2Oww";
+ const AUTH_URL = "https://identitytoolkit.googleapis." + "com/v1/accounts:signInWithPassword?key=" + API_KEY;
+ let authToken = "";
 
-      try {
-        const res = await fetch(PIN_URL);
-        const cloudPin = await res.json();
-        const savedPin = cloudPin ? String(cloudPin) : "1234";
+ async function loginOwner() {
+   const email = document.getElementById("emailInput").value.trim();
+   const password = document.getElementById("passInput").value.trim();
+   const msg = document.getElementById("lockMsg");
+   const btn = document.getElementById("loginBtn");
 
-        if (entered === savedPin) {
-          document.getElementById("lockScreen").classList.add("hidden");
-          document.getElementById("panelScreen").classList.remove("hidden");
-          msg.textContent = "";
-          await loadLiveForm();
-        } else {
-          msg.textContent = "Galat PIN hai.";
-          msg.className = "msg err";
-        }
-      } catch (err) {
-        msg.textContent = "Internet ya Firebase connection error!";
-        msg.className = "msg err";
-      }
-    }
+   if (!email || !password) {
+     msg.textContent = "Email aur Password dono dalein.";
+     msg.className = "msg err";
+     return;
+   }
 
-    function lockPanel() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("panelScreen").classList.add("hidden");
-      document.getElementById("lockScreen").classList.remove("hidden");
-    }
+   btn.disabled = true;
+   msg.textContent = "Verifying...";
+   msg.className = "msg";
+
+   try {
+     const res = await fetch(AUTH_URL, {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify({ email, password, returnSecureToken: true })
+     });
+     const data = await res.json();
+
+     if (data.idToken) {
+       authToken = data.idToken;
+       document.getElementById("lockScreen").classList.add("hidden");
+       document.getElementById("panelScreen").classList.remove("hidden");
+       msg.textContent = "";
+       await loadLiveForm();
+     } else {
+       msg.textContent = "Galat Email ya Password hai.";
+       msg.className = "msg err";
+     }
+   } catch (err) {
+     msg.textContent = "Network error! Internet check karein.";
+     msg.className = "msg err";
+   } finally {
+     btn.disabled = false;
+   }
+ }
+
+ function lockPanel() {
+   authToken = "";
+   document.getElementById("passInput").value = "";
+   document.getElementById("panelScreen").classList.add("hidden");
+   document.getElementById("lockScreen").classList.remove("hidden");
+ }
+
 
     async function loadLiveForm() {
       try {
@@ -591,7 +615,8 @@
       };
 
       try {
-        const res = await fetch(DATA_URL, {
+             const res = await fetch(DATA_URL + "?auth=" + authToken, {
+               
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(nextData)
